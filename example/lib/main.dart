@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ui_kit/ui_kit.dart';
+import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
 import 'screens/buttons/buttons_example.dart';
 import 'screens/cards/cards_example.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ui_kit_example/main.dart';
+import 'package:mobintix_ui_kit_example/main.dart';
 
 void main() {
   testWidgets('App launches and shows home screen', (tester) async {

@@ -73,7 +73,7 @@ package ownership on pub.dev.
 
 ```bash
 # 1. Make sure you're in the package root
-cd /path/to/ui_kit
+cd /path/to/mobintix_ui_kit
 
 # 2. Verify everything is clean
 flutter pub get
@@ -130,7 +130,7 @@ secrets or tokens**. It uses OpenID Connect (OIDC).
 
 | Field | Value |
 |---|---|
-| **Repository** | `mobintix/ui_kit` (your GitHub org/repo) |
+| **Repository** | `mobintix-tech/ui_kit` (your GitHub org/repo) |
 | **Tag pattern** | `v*` |
 | **Require environment** | Leave empty |
 
@@ -313,10 +313,10 @@ Common issues:
 
 ### "Package name already taken"
 
-The name `ui_kit` is taken on pub.dev. Rename your package before publishing:
+If a package name is taken on pub.dev, rename your package before publishing:
 
 1. Change `name:` in `pubspec.yaml`
-2. Update all `import 'package:ui_kit/...'` to the new name
+2. Update all `import 'package:old_name/...'` to the new name
 3. Update `example/pubspec.yaml` dependency name
 
 ### "Pub score is low"

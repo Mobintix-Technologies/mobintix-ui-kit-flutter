@@ -2,13 +2,13 @@
   Badges will activate once the package is published on pub.dev.
   Replace `ui_kit` with your final package name if renamed.
 -->
-[![pub package](https://img.shields.io/pub/v/ui_kit.svg)](https://pub.dev/packages/ui_kit)
-[![pub points](https://img.shields.io/pub/points/ui_kit)](https://pub.dev/packages/ui_kit/score)
-[![likes](https://img.shields.io/pub/likes/ui_kit)](https://pub.dev/packages/ui_kit)
+[![pub package](https://img.shields.io/pub/v/mobintix_ui_kit.svg)](https://pub.dev/packages/mobintix_ui_kit)
+[![pub points](https://img.shields.io/pub/points/mobintix_ui_kit)](https://pub.dev/packages/mobintix_ui_kit/score)
+[![likes](https://img.shields.io/pub/likes/mobintix_ui_kit)](https://pub.dev/packages/mobintix_ui_kit)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/mobintix-tech/ui_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mobintix-tech/ui_kit/actions/workflows/ci.yml)
 
-# UI Kit
+# Mobintix UI Kit
 
 A fully configurable, theme-driven Flutter UI kit with responsive breakpoints,
 design tokens, accessibility support, and 30+ production-ready widgets for
@@ -35,11 +35,11 @@ building consistent cross-platform apps.
 
 ### Installation
 
-Add `ui_kit` to your `pubspec.yaml`:
+Add `mobintix_ui_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  ui_kit: ^1.0.0
+  mobintix_ui_kit: ^0.0.1
 ```
 
 Then run:
@@ -53,7 +53,7 @@ flutter pub get
 Wrap your app with `AppThemeScope` and pass the theme data to `MaterialApp`:
 
 ```dart
-import 'package:ui_kit/ui_kit.dart';
+import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
 void main() {
   final theme = AppTheme.light();
@@ -195,7 +195,7 @@ final theme = AppTheme.fromJson({
 ## API Reference
 
 Full API documentation is auto-generated and available on
-[pub.dev](https://pub.dev/documentation/ui_kit/latest/).
+[pub.dev](https://pub.dev/documentation/mobintix_ui_kit/latest/).
 
 ## Dependencies
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ui_kit/ui_kit.dart';
+import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
 void main() {
   group('AppTheme', () {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ui_kit/ui_kit.dart';
+import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
 /// Wraps a widget with [AppThemeScope] and [MaterialApp] for testing.
 Widget wrapWithTheme(Widget child, {AppTheme? theme}) {
