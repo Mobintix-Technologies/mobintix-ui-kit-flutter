@@ -6,6 +6,7 @@
 [![pub points](https://img.shields.io/pub/points/ui_kit)](https://pub.dev/packages/ui_kit/score)
 [![likes](https://img.shields.io/pub/likes/ui_kit)](https://pub.dev/packages/ui_kit)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/mobintix-tech/ui_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mobintix-tech/ui_kit/actions/workflows/ci.yml)
 
 # UI Kit
 
@@ -179,13 +180,17 @@ final theme = AppTheme.fromJson({
 
 ## Screenshots
 
-<!-- Add screenshots or GIFs of your widgets here -->
-<!-- 
-![Light theme](screenshots/light.png)
-![Dark theme](screenshots/dark.png)
--->
+| Home | Buttons | Inputs | Cards |
+|:---:|:---:|:---:|:---:|
+| ![Home](screenshots/home.png) | ![Buttons](screenshots/buttons.png) | ![Inputs](screenshots/inputs.png) | ![Cards](screenshots/cards.png) |
 
-_Screenshots coming soon._
+| Dialogs | Feedback | Media | Typography |
+|:---:|:---:|:---:|:---:|
+| ![Dialogs](screenshots/dialogs.png) | ![Feedback](screenshots/feedback.png) | ![Media](screenshots/media.png) | ![Typography](screenshots/typography.png) |
+
+| Layout | Misc | Theme Tokens |
+|:---:|:---:|:---:|
+| ![Layout](screenshots/layout.png) | ![Misc](screenshots/misc.png) | ![Theme](screenshots/theme.png) |
 
 ## API Reference
 
@@ -206,7 +211,7 @@ This package intentionally keeps dependencies minimal:
 
 - **Changelog**: See [CHANGELOG.md](CHANGELOG.md) for version history.
 - **Issues**: File bugs or feature requests on the
-  [issue tracker](https://github.com/mobintix/ui_kit/issues).
+  [issue tracker](https://github.com/mobintix-tech/ui_kit/issues).
 - **Contributing**: Pull requests are welcome. Please run `flutter analyze` and
   `flutter test` before submitting.
 

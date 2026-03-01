@@ -5,9 +5,9 @@ description: >-
   widgets for building consistent cross-platform apps.
 version: 0.0.1
 
-homepage: https://github.com/mobintix/ui_kit
-repository: https://github.com/mobintix/ui_kit
-issue_tracker: https://github.com/mobintix/ui_kit/issues
+homepage: https://mobintix.com
+repository: https://github.com/mobintix-tech/ui_kit
+issue_tracker: https://github.com/mobintix-tech/ui_kit/issues
 
 topics:
   - ui
@@ -31,6 +31,30 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+screenshots:
+  - description: 'Home screen showing all widget categories'
+    path: screenshots/home.png
+  - description: 'Button variants — primary, secondary, outline, ghost, danger, icon, text'
+    path: screenshots/buttons.png
+  - description: 'Input widgets — text fields, password, search, PIN, phone'
+    path: screenshots/inputs.png
+  - description: 'Card components — basic, tappable, info, transaction'
+    path: screenshots/cards.png
+  - description: 'Dialogs and bottom sheets'
+    path: screenshots/dialogs.png
+  - description: 'Feedback widgets — loading, empty state, error state, toasts'
+    path: screenshots/feedback.png
+  - description: 'Media widgets — network images, avatars'
+    path: screenshots/media.png
+  - description: 'Typography — all Material 3 text styles'
+    path: screenshots/typography.png
+  - description: 'Layout utilities — spacing, SafeContent, responsive breakpoints'
+    path: screenshots/layout.png
+  - description: 'Miscellaneous — badges, dividers, shimmer loading'
+    path: screenshots/misc.png
+  - description: 'Theme tokens — colors, spacing, sizing, radius, durations'
+    path: screenshots/theme.png
 
 flutter:
   uses-material-design: true

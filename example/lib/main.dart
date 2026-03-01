@@ -40,7 +40,21 @@ class _UiKitExampleAppState extends State<UiKitExampleApp> {
         title: 'MOBINTIX UI Kit',
         debugShowCheckedModeBanner: false,
         theme: theme.toThemeData(),
-        home: _HomeScreen(isDark: _isDark, onToggleTheme: _toggleTheme),
+        initialRoute: '/',
+        routes: {
+          '/': (_) =>
+              _HomeScreen(isDark: _isDark, onToggleTheme: _toggleTheme),
+          '/buttons': (_) => const ButtonsExample(),
+          '/inputs': (_) => const InputsExample(),
+          '/cards': (_) => const CardsExample(),
+          '/dialogs': (_) => const DialogsExample(),
+          '/feedback': (_) => const FeedbackExample(),
+          '/media': (_) => const MediaExample(),
+          '/typography': (_) => const TypographyExample(),
+          '/layout': (_) => const LayoutExample(),
+          '/misc': (_) => const MiscExample(),
+          '/theme': (_) => const ThemeExample(),
+        },
       ),
     );
   }
