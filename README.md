@@ -140,6 +140,67 @@ final theme = AppTheme.fromJson({
 });
 ```
 
+### Branded Widget Aliases
+
+If your project uses a prefix (e.g. `PC`, `RD`) for widgets, create a single
+`brand.dart` file using `typedef`. This is zero-cost at compile time:
+
+```dart
+// lib/brand.dart
+import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
+export 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
+
+// ── Buttons ──
+typedef PCButton = AppButton;
+typedef PCIconButton = AppIconButton;
+typedef PCTextButton = AppTextButton;
+
+// ── Inputs ──
+typedef PCTextField = AppTextField;
+typedef PCPinInput = PinInput;
+typedef PCSearchField = SearchField;
+typedef PCPhoneField = PhoneField;
+
+// ── Cards ──
+typedef PCCard = AppCard;
+typedef PCInfoCard = InfoCard;
+typedef PCTransactionCard = TransactionCard;
+
+// ── Layout ──
+typedef PCAppBar = AppAppBar;
+
+// ── Feedback ──
+typedef PCLoadingIndicator = LoadingIndicator;
+typedef PCEmptyState = EmptyState;
+typedef PCErrorState = ErrorState;
+
+// ── Dialogs ──
+typedef PCDialog = AppDialog;
+
+// ── Media ──
+typedef PCImage = AppImage;
+typedef PCAvatar = AppAvatar;
+
+// ── Typography ──
+typedef PCText = AppText;
+
+// ── Misc ──
+typedef PCDivider = AppDivider;
+typedef PCBadge = AppBadge;
+typedef PCShimmerLoading = ShimmerLoading;
+```
+
+Then import `brand.dart` instead of the package directly:
+
+```dart
+import 'package:my_app/brand.dart';
+
+PCAppBar(title: 'Dashboard');
+PCButton.primary(text: 'Save', onPressed: () {});
+```
+
+To switch from `PC` to `RD`, only `brand.dart` needs updating.
+
 ## Components
 
 ### Theme Tokens
