@@ -60,7 +60,9 @@ class AppRatingBar extends StatelessWidget {
           if (value >= starValue) {
             icon = activeIcon;
             color = active;
-          } else if (allowHalf && value >= starValue - 0.5 && halfIcon != null) {
+          } else if (allowHalf &&
+              value >= starValue - 0.5 &&
+              halfIcon != null) {
             icon = halfIcon!;
             color = active;
           } else {
@@ -69,7 +71,9 @@ class AppRatingBar extends StatelessWidget {
           }
 
           return GestureDetector(
-            onTap: onChanged != null ? () => onChanged!(starValue.toDouble()) : null,
+            onTap: onChanged != null
+                ? () => onChanged!(starValue.toDouble())
+                : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: Icon(icon, size: size, color: color),
@@ -79,5 +83,4 @@ class AppRatingBar extends StatelessWidget {
       ),
     );
   }
-
 }

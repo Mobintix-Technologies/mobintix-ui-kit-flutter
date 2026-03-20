@@ -55,7 +55,11 @@ class AppRadioGroup<T> extends StatelessWidget {
       label: semanticLabel,
       child: RadioGroup<T>(
         groupValue: value,
-        onChanged: onChanged != null ? (T? v) { if (v != null) onChanged!(v); } : (T? _) {},
+        onChanged: onChanged != null
+            ? (T? v) {
+                if (v != null) onChanged!(v);
+              }
+            : (T? _) {},
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: options.map((option) {

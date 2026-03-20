@@ -86,7 +86,8 @@ class AppSlider extends StatelessWidget {
               thumbColor: colors.primary,
               overlayColor: colors.primary.withValues(alpha: 0.12),
               valueIndicatorColor: colors.primary,
-              valueIndicatorTextStyle: theme.typography.labelSmallStyle.copyWith(
+              valueIndicatorTextStyle:
+                  theme.typography.labelSmallStyle.copyWith(
                 color: colors.onPrimary,
               ),
             ),

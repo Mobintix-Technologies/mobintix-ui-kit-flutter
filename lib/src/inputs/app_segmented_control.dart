@@ -62,9 +62,8 @@ class AppSegmentedControl<T> extends StatelessWidget {
             final selected = segment.value == value;
             return Expanded(
               child: GestureDetector(
-                onTap: onChanged != null
-                    ? () => onChanged!(segment.value)
-                    : null,
+                onTap:
+                    onChanged != null ? () => onChanged!(segment.value) : null,
                 child: AnimatedContainer(
                   duration: theme.durations.fast,
                   padding: EdgeInsets.symmetric(
@@ -74,9 +73,7 @@ class AppSegmentedControl<T> extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: selected ? colors.surface : Colors.transparent,
                     borderRadius: BorderRadius.circular(radius.sm),
-                    boxShadow: selected
-                        ? [theme.shadows.sm]
-                        : null,
+                    boxShadow: selected ? [theme.shadows.sm] : null,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -86,9 +83,8 @@ class AppSegmentedControl<T> extends StatelessWidget {
                         Icon(
                           segment.icon,
                           size: theme.sizing.iconXs,
-                          color: selected
-                              ? colors.primary
-                              : colors.textSecondary,
+                          color:
+                              selected ? colors.primary : colors.textSecondary,
                         ),
                         SizedBox(width: spacing.xs),
                       ],

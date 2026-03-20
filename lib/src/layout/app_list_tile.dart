@@ -118,7 +118,9 @@ class AppListTile extends StatelessWidget {
               height: 1,
               thickness: 1,
               color: colors.divider,
-              indent: leading != null ? spacing.lg + theme.sizing.iconMd + spacing.md : spacing.lg,
+              indent: leading != null
+                  ? spacing.lg + theme.sizing.iconMd + spacing.md
+                  : spacing.lg,
               endIndent: spacing.lg,
             ),
         ],
