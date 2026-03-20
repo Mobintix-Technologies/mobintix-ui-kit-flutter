@@ -1,35 +1,120 @@
-/// UI Kit — Pure Design System for Mobintix Flutter Platform
+/// Mobintix UI Kit — A configurable, theme-driven Flutter design system.
 ///
-/// This module is a **standalone, publishable** design system.
-/// All feature modules consume these themed components.
+/// This package provides **50+ production-ready widgets**, a full design-token
+/// system (colors, typography, spacing, radius, shadows, durations, sizing),
+/// responsive breakpoints, and accessibility support — all without coupling
+/// to any state-management library or routing framework.
 ///
-/// ## Architecture Rules (IMMUTABLE)
+/// ## Quick Start
 ///
-/// **ALLOWED:**
-/// - Stateless UI components
-/// - Design tokens (colors, spacing, radius, typography, durations, sizing)
-/// - Theme consumption via [AppThemeScope] (InheritedWidget)
-///
-/// **FORBIDDEN:**
-/// - Business logic, state management, providers
-/// - Routing (go_router, Navigator)
-/// - External dependencies (core, auth, features)
-/// - Scaffolds, app shells, navigation slots
-///
-/// ## Usage
+/// 1. Add `mobintix_ui_kit` to your `pubspec.yaml`.
+/// 2. Wrap your app with [AppThemeScope]:
 ///
 /// ```dart
-/// // Wrap app with theme scope
-/// AppThemeScope(
-///   theme: AppTheme.light(),
-///   child: MaterialApp(...),
-/// )
+/// import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 ///
-/// // Access theme in components
-/// final theme = AppThemeScope.of(context);
-/// // or via extension
-/// final colors = context.appColors;
+/// void main() {
+///   final theme = AppTheme.light();
+///   runApp(
+///     AppThemeScope(
+///       theme: theme,
+///       child: MaterialApp(
+///         theme: theme.toThemeData(),
+///         home: const HomeScreen(),
+///       ),
+///     ),
+///   );
+/// }
 /// ```
+///
+/// 3. Access design tokens anywhere via context extensions:
+///
+/// ```dart
+/// final colors = context.appColors;
+/// final spacing = context.appSpacing;
+/// final typography = context.appTypography;
+/// ```
+///
+/// ## Package Contents
+///
+/// ### Theme System
+/// - [AppTheme] — Root token container (light / dark / JSON-driven).
+/// - [AppColors], [AppTypography], [AppSpacing], [AppRadius], [AppShadows],
+///   [AppDurations], [AppSizing] — Individual token classes.
+/// - [AppThemeScope] — `InheritedWidget`-based injection (zero deps).
+/// - [Responsive] — 5-tier breakpoint utility (xs / sm / md / lg / xl).
+///
+/// ### Buttons
+/// - [AppButton] — Primary, secondary, outline, ghost, danger variants.
+/// - [AppIconButton] — Icon-only action button.
+/// - [AppTextButton] — Text-only action button.
+///
+/// ### Inputs
+/// - [AppTextField], [PasswordTextField] — Themed text fields.
+/// - [PinInput] — PIN / OTP entry.
+/// - [SearchField] — Search with clear action.
+/// - [PhoneField] — International phone input.
+/// - [AppSwitch] — Themed toggle switch.
+/// - [AppCheckbox] — Themed checkbox with tristate.
+/// - [AppRadioGroup] — Themed radio button group.
+/// - [AppDropdown] — Themed dropdown selector.
+/// - [AppChip], [AppChipGroup] — Filter / selection chips.
+/// - [AppDatePicker] — Date selection field.
+/// - [AppTimePicker] — Time selection field.
+/// - [AppSegmentedControl] — Segmented toggle buttons.
+/// - [AppSlider], [AppRangeSlider] — Value / range sliders.
+/// - [AppRatingBar] — Star rating input & display.
+///
+/// ### Cards
+/// - [AppCard] — Base themed card.
+/// - [InfoCard] — Key-value display card.
+/// - [ListDetailCard] — Configurable list-detail row card.
+///
+/// ### Layout
+/// - [VSpace], [HSpace], [SafeContent] — Spacing primitives.
+/// - [AppAppBar] — Themed app bar.
+/// - [AppListTile] — Configurable list item.
+/// - [AppExpansionTile] — Collapsible accordion.
+/// - [SectionHeader] — Title with optional action.
+/// - [ResponsiveGrid] — Breakpoint-aware grid.
+/// - [GradientContainer] — Gradient background wrapper.
+///
+/// ### Feedback
+/// - [LoadingIndicator], [LoadingOverlay] — Loading states.
+/// - [EmptyState], [ErrorState] — Placeholder states.
+/// - [showAppToast] — Toast notifications.
+/// - [AppProgressBar] — Linear progress (determinate / indeterminate).
+/// - [AppSnackBar] — Semantic snackbar variants.
+/// - [AppBanner] — Inline alert banner.
+/// - [AppStepper] — Multi-step progress indicator.
+/// - [AppSkeleton], [AppSkeletonParagraph] — Skeleton loading placeholders.
+///
+/// ### Dialogs
+/// - [showAppDialog], [AppDialog] — Custom dialogs.
+/// - [showConfirmDialog] — Confirmation dialog.
+/// - [showAppBottomSheet] — Themed bottom sheet.
+///
+/// ### Media
+/// - [AppImage] — Themed network / asset image.
+/// - [AppAvatar], [StatusAvatar] — Avatar with optional status badge.
+///
+/// ### Typography
+/// - [AppText] — All Material 3 text styles as named constructors.
+///
+/// ### Navigation
+/// - [AppTabBar] — Themed tab bar.
+/// - [AppBottomNavBar] — Themed bottom navigation.
+///
+/// ### Misc
+/// - [AppDivider], [DividerWithText] — Themed dividers.
+/// - [AppBadge], [NotificationBadge] — Badge overlays.
+/// - [ShimmerLoading] — Shimmer skeleton loading.
+/// - [AppPopupMenu] — Themed popup menu.
+/// - [AppTooltip] — Themed tooltip wrapper.
+/// - [AnimatedCounter] — Smooth number transitions.
+/// - [AppStatusIndicator] — Presence status dot.
+/// - [AppClipboardCopy] — Tap-to-copy with feedback.
+/// - [AppCountdownTimer] — Countdown display.
 library;
 
 // ═══════════════════════════════════════════════════════════════════════════

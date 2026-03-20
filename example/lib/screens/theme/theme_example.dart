@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
+import '../../widgets/widget_showcase.dart';
+
 class ThemeExample extends StatelessWidget {
   const ThemeExample({super.key});
 
@@ -17,66 +19,112 @@ class ThemeExample extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.all(spacing.lg),
           children: [
-            _section(context, 'Colors'),
+            const PackageImportBanner(),
             const VSpace.md(),
-            _colorGrid(context),
-            const VSpace.xl(),
-            _section(context, 'Spacing'),
-            const VSpace.md(),
-            _tokenRow(context, 'xxs', '${spacing.xxs}'),
-            _tokenRow(context, 'xs', '${spacing.xs}'),
-            _tokenRow(context, 'sm', '${spacing.sm}'),
-            _tokenRow(context, 'md', '${spacing.md}'),
-            _tokenRow(context, 'lg', '${spacing.lg}'),
-            _tokenRow(context, 'xl', '${spacing.xl}'),
-            _tokenRow(context, 'xxl', '${spacing.xxl}'),
-            _tokenRow(context, 'xxxl', '${spacing.xxxl}'),
-            const VSpace.xl(),
-            _section(context, 'Sizing'),
-            const VSpace.md(),
-            _tokenRow(context, 'buttonHeightSm', '${sizing.buttonHeightSm}'),
-            _tokenRow(context, 'buttonHeightMd', '${sizing.buttonHeightMd}'),
-            _tokenRow(context, 'buttonHeightLg', '${sizing.buttonHeightLg}'),
-            _tokenRow(context, 'iconXs', '${sizing.iconXs}'),
-            _tokenRow(context, 'iconSm', '${sizing.iconSm}'),
-            _tokenRow(context, 'iconMd', '${sizing.iconMd}'),
-            _tokenRow(context, 'iconLg', '${sizing.iconLg}'),
-            _tokenRow(context, 'avatarSm', '${sizing.avatarSm}'),
-            _tokenRow(context, 'avatarMd', '${sizing.avatarMd}'),
-            _tokenRow(context, 'avatarLg', '${sizing.avatarLg}'),
-            _tokenRow(context, 'avatarXl', '${sizing.avatarXl}'),
-            _tokenRow(context, 'minTapTarget', '${sizing.minTapTarget}'),
-            _tokenRow(context, 'dialogMaxWidth', '${sizing.dialogMaxWidth}'),
-            const VSpace.xl(),
-            _section(context, 'Durations'),
-            const VSpace.md(),
-            _tokenRow(context, 'fast', '${durations.fast.inMilliseconds}ms'),
-            _tokenRow(
-                context, 'normal', '${durations.normal.inMilliseconds}ms'),
-            _tokenRow(context, 'slow', '${durations.slow.inMilliseconds}ms'),
-            const VSpace.xl(),
-            _section(context, 'Radius'),
-            const VSpace.md(),
-            _radiusRow(context),
-            const VSpace.xl(),
-            _section(context, 'JSON-Driven Theme'),
-            const VSpace.md(),
-            AppCard(
+            WidgetShowcase(
+              title: 'AppColors',
+              description:
+                  'Semantic palette from ThemeExtension / AppTheme (light & dark).',
+              code: '''
+final colors = context.appColors;
+colors.primary
+colors.textSecondary''',
+              child: _colorGrid(context),
+            ),
+            WidgetShowcase(
+              title: 'AppSpacing',
+              description: 'Consistent padding and gap scale (logical pixels).',
+              code: '''
+final spacing = context.appSpacing;
+padding: EdgeInsets.all(spacing.lg)''',
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const AppText.titleSmall('White-label ready'),
-                  const VSpace.xs(),
-                  AppText.bodyMedium(
-                    'All tokens can be loaded from JSON via AppTheme.fromJson(). '
-                    'Use this for remote config, API-driven theming, or '
-                    'multi-brand apps.',
-                    color: colors.textSecondary,
-                  ),
+                  _tokenRow(context, 'xxs', '${spacing.xxs}'),
+                  _tokenRow(context, 'xs', '${spacing.xs}'),
+                  _tokenRow(context, 'sm', '${spacing.sm}'),
+                  _tokenRow(context, 'md', '${spacing.md}'),
+                  _tokenRow(context, 'lg', '${spacing.lg}'),
+                  _tokenRow(context, 'xl', '${spacing.xl}'),
+                  _tokenRow(context, 'xxl', '${spacing.xxl}'),
+                  _tokenRow(context, 'xxxl', '${spacing.xxxl}'),
                 ],
               ),
             ),
-            const VSpace.xxl(),
+            WidgetShowcase(
+              title: 'AppSizing',
+              description: 'Component dimensions: buttons, icons, avatars, limits.',
+              code: '''
+final sizing = context.appSizing;
+sizing.buttonHeightMd
+sizing.minTapTarget''',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _tokenRow(context, 'buttonHeightSm', '${sizing.buttonHeightSm}'),
+                  _tokenRow(context, 'buttonHeightMd', '${sizing.buttonHeightMd}'),
+                  _tokenRow(context, 'buttonHeightLg', '${sizing.buttonHeightLg}'),
+                  _tokenRow(context, 'iconXs', '${sizing.iconXs}'),
+                  _tokenRow(context, 'iconSm', '${sizing.iconSm}'),
+                  _tokenRow(context, 'iconMd', '${sizing.iconMd}'),
+                  _tokenRow(context, 'iconLg', '${sizing.iconLg}'),
+                  _tokenRow(context, 'avatarSm', '${sizing.avatarSm}'),
+                  _tokenRow(context, 'avatarMd', '${sizing.avatarMd}'),
+                  _tokenRow(context, 'avatarLg', '${sizing.avatarLg}'),
+                  _tokenRow(context, 'avatarXl', '${sizing.avatarXl}'),
+                  _tokenRow(context, 'minTapTarget', '${sizing.minTapTarget}'),
+                  _tokenRow(context, 'dialogMaxWidth', '${sizing.dialogMaxWidth}'),
+                ],
+              ),
+            ),
+            WidgetShowcase(
+              title: 'AppDurations',
+              description: 'Standard animation durations from the theme.',
+              code: '''
+final d = context.appDurations;
+Duration(milliseconds: d.normal.inMilliseconds)''',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _tokenRow(context, 'fast', '${durations.fast.inMilliseconds}ms'),
+                  _tokenRow(
+                    context,
+                    'normal',
+                    '${durations.normal.inMilliseconds}ms',
+                  ),
+                  _tokenRow(context, 'slow', '${durations.slow.inMilliseconds}ms'),
+                ],
+              ),
+            ),
+            WidgetShowcase(
+              title: 'AppRadius',
+              description: 'Corner radii; visual preview with primary tint.',
+              code: '''
+BorderRadius.circular(context.appTheme.radius.md)''',
+              child: _radiusRow(context),
+            ),
+            WidgetShowcase(
+              title: 'AppTheme',
+              description: 'Load full token sets from JSON for white-label apps.',
+              code: '''
+AppTheme.fromJson(json)
+ThemeData(extensions: [appTheme])''',
+              child: AppCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AppText.titleSmall('White-label ready'),
+                    const VSpace.xs(),
+                    AppText.bodyMedium(
+                      'All tokens can be loaded from JSON via AppTheme.fromJson(). '
+                      'Use this for remote config, API-driven theming, or '
+                      'multi-brand apps.',
+                      color: colors.textSecondary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -178,13 +226,6 @@ class ThemeExample extends StatelessWidget {
           ],
         );
       }).toList(),
-    );
-  }
-
-  Widget _section(BuildContext context, String title) {
-    return AppText.titleMedium(
-      title,
-      color: context.appColors.textSecondary,
     );
   }
 }
