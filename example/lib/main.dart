@@ -9,6 +9,9 @@ import 'screens/inputs/inputs_example.dart';
 import 'screens/layout/layout_example.dart';
 import 'screens/media/media_example.dart';
 import 'screens/misc/misc_example.dart';
+import 'screens/navigation/navigation_example.dart';
+import 'screens/progress/progress_example.dart';
+import 'screens/selection/selection_example.dart';
 import 'screens/theme/theme_example.dart';
 import 'screens/typography/typography_example.dart';
 
@@ -53,6 +56,9 @@ class _UiKitExampleAppState extends State<UiKitExampleApp> {
           '/typography': (_) => const TypographyExample(),
           '/layout': (_) => const LayoutExample(),
           '/misc': (_) => const MiscExample(),
+          '/selection': (_) => const SelectionExample(),
+          '/navigation': (_) => const NavigationExample(),
+          '/progress': (_) => const ProgressExample(),
           '/theme': (_) => const ThemeExample(),
         },
       ),
@@ -154,6 +160,27 @@ class _HomeScreen extends StatelessWidget {
               subtitle: 'Spacing, SafeContent, AppAppBar, responsive',
               color: colors.secondary,
               onTap: () => _push(context, const LayoutExample()),
+            ),
+            _CategoryTile(
+              icon: Icons.toggle_on_outlined,
+              title: 'Selection Controls',
+              subtitle: 'Switch, checkbox, radio, dropdown, chips',
+              color: colors.info,
+              onTap: () => _push(context, const SelectionExample()),
+            ),
+            _CategoryTile(
+              icon: Icons.menu_outlined,
+              title: 'Navigation & Lists',
+              subtitle: 'Tab bar, bottom nav, list tiles',
+              color: colors.primary,
+              onTap: () => _push(context, const NavigationExample()),
+            ),
+            _CategoryTile(
+              icon: Icons.linear_scale,
+              title: 'Progress & Snackbar',
+              subtitle: 'Progress bars, themed snackbar variants',
+              color: colors.error,
+              onTap: () => _push(context, const ProgressExample()),
             ),
             _CategoryTile(
               icon: Icons.widgets_outlined,

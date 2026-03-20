@@ -61,6 +61,11 @@ export 'src/inputs/app_text_field.dart';
 export 'src/inputs/pin_input.dart';
 export 'src/inputs/search_field.dart';
 export 'src/inputs/phone_field.dart';
+export 'src/inputs/app_switch.dart';
+export 'src/inputs/app_checkbox.dart';
+export 'src/inputs/app_radio_group.dart';
+export 'src/inputs/app_dropdown.dart';
+export 'src/inputs/app_chip.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // COMPONENTS — CARDS
@@ -76,6 +81,7 @@ export 'src/cards/transaction_card.dart'; // ListDetailCard
 
 export 'src/layout/spacing.dart';
 export 'src/layout/app_app_bar.dart';
+export 'src/layout/app_list_tile.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // COMPONENTS — FEEDBACK
@@ -85,6 +91,8 @@ export 'src/feedback/loading_indicator.dart';
 export 'src/feedback/empty_state.dart';
 export 'src/feedback/error_state.dart';
 export 'src/feedback/toast.dart';
+export 'src/feedback/app_progress_bar.dart';
+export 'src/feedback/app_snack_bar.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // COMPONENTS — DIALOGS
@@ -106,6 +114,13 @@ export 'src/media/avatar.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 
 export 'src/typography/app_text.dart';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// COMPONENTS — NAVIGATION
+// ═══════════════════════════════════════════════════════════════════════════
+
+export 'src/navigation/app_tab_bar.dart';
+export 'src/navigation/app_bottom_nav_bar.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // COMPONENTS — MISC

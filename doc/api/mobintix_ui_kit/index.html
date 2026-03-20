@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="mobintix_ui_kit library API docs, for the Dart programming language.">
+  <title>mobintix_ui_kit library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">mobintix_ui_kit</a></li>
+    <li class="self-crumb">mobintix_ui_kit.dart</li>
+  </ol>
+  <div class="self-name">mobintix_ui_kit</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar=""
+    data-below-sidebar="mobintix_ui_kit&#47;mobintix_ui_kit-library-sidebar.html">
+  
+    <div>
+      
+
+      <h1>
+        <span class="kind-library">mobintix_ui_kit</span>
+        library 
+ 
+
+      </h1>
+    </div>
+
+    
+<section class="desc markdown">
+  <p>UI Kit — Pure Design System for Mobintix Flutter Platform</p>
+<p>This module is a <strong>standalone, publishable</strong> design system.
+All feature modules consume these themed components.</p>
+<h2 id="architecture-rules-immutable">Architecture Rules (IMMUTABLE)</h2>
+<p><strong>ALLOWED:</strong></p>
+<ul>
+<li>Stateless UI components</li>
+<li>Design tokens (colors, spacing, radius, typography, durations, sizing)</li>
+<li>Theme consumption via <a href="../mobintix_ui_kit/AppThemeScope-class.html">AppThemeScope</a> (InheritedWidget)</li>
+</ul>
+<p><strong>FORBIDDEN:</strong></p>
+<ul>
+<li>Business logic, state management, providers</li>
+<li>Routing (go_router, Navigator)</li>
+<li>External dependencies (core, auth, features)</li>
+<li>Scaffolds, app shells, navigation slots</li>
+</ul>
+<h2 id="usage">Usage</h2>
+<pre class="language-dart"><code class="language-dart">// Wrap app with theme scope
+AppThemeScope(
+  theme: AppTheme.light(),
+  child: MaterialApp(...),
+)
+
+// Access theme in components
+final theme = AppThemeScope.of(context);
+// or via extension
+final colors = context.appColors;
+</code></pre>
+</section>
+
+
+    <section class="summary offset-anchor" id="classes">
+      <h2>Classes</h2>
+      <dl>
+          <dt id="AppAppBar">
+  <span class="name "><a href="../mobintix_ui_kit/AppAppBar-class.html">AppAppBar</a></span> 
+
+</dt>
+<dd>
+  Themed app bar component.
+</dd>
+
+          <dt id="AppAvatar">
+  <span class="name "><a href="../mobintix_ui_kit/AppAvatar-class.html">AppAvatar</a></span> 
+
+</dt>
+<dd>
+  User avatar component.
+</dd>
+
+          <dt id="AppBadge">
+  <span class="name "><a href="../mobintix_ui_kit/AppBadge-class.html">AppBadge</a></span> 
+
+</dt>
+<dd>
+  Themed badge/tag component.
+</dd>
+
+          <dt id="AppButton">
+  <span class="name "><a href="../mobintix_ui_kit/AppButton-class.html">AppButton</a></span> 
+
+</dt>
+<dd>
+  Main button component for the application.
+</dd>
+
+          <dt id="AppCard">
+  <span class="name "><a href="../mobintix_ui_kit/AppCard-class.html">AppCard</a></span> 
+
+</dt>
+<dd>
+  Themed card component with proper hover / splash support on web.
+</dd>
+
+          <dt id="AppColors">
+  <span class="name "><a href="../mobintix_ui_kit/AppColors-class.html">AppColors</a></span> 
+
+</dt>
+<dd>
+  Color palette for the application theme.
+</dd>
+
+          <dt id="AppDialog">
+  <span class="name "><a href="../mobintix_ui_kit/AppDialog-class.html">AppDialog</a></span> 
+
+</dt>
+<dd>
+  Themed dialog widget.
+</dd>
+
+          <dt id="AppDivider">
+  <span class="name "><a href="../mobintix_ui_kit/AppDivider-class.html">AppDivider</a></span> 
+
+</dt>
+<dd>
+  Themed horizontal divider.
+</dd>
+
+          <dt id="AppDurations">
+  <span class="name "><a href="../mobintix_ui_kit/AppDurations-class.html">AppDurations</a></span> 
+
+</dt>
+<dd>
+  Animation duration tokens for consistent motion design.
+</dd>
+
+          <dt id="AppIconButton">
+  <span class="name "><a href="../mobintix_ui_kit/AppIconButton-class.html">AppIconButton</a></span> 
+
+</dt>
+<dd>
+  Themed icon button component.
+</dd>
+
+          <dt id="AppImage">
+  <span class="name "><a href="../mobintix_ui_kit/AppImage-class.html">AppImage</a></span> 
+
+</dt>
+<dd>
+  Themed image component with loading and error states.
+</dd>
+
+          <dt id="AppRadius">
+  <span class="name "><a href="../mobintix_ui_kit/AppRadius-class.html">AppRadius</a></span> 
+
+</dt>
+<dd>
+  Border radius values
+</dd>
+
+          <dt id="AppShadows">
+  <span class="name "><a href="../mobintix_ui_kit/AppShadows-class.html">AppShadows</a></span> 
+
+</dt>
+<dd>
+  Shadow definitions
+</dd>
+
+          <dt id="AppSizing">
+  <span class="name "><a href="../mobintix_ui_kit/AppSizing-class.html">AppSizing</a></span> 
+
+</dt>
+<dd>
+  Dimension tokens for consistent widget sizing.
+</dd>
+
+          <dt id="AppSpacing">
+  <span class="name "><a href="../mobintix_ui_kit/AppSpacing-class.html">AppSpacing</a></span> 
+
+</dt>
+<dd>
+  Spacing constants for consistent UI layout.
+</dd>
+
+          <dt id="AppText">
+  <span class="name "><a href="../mobintix_ui_kit/AppText-class.html">AppText</a></span> 
+
+</dt>
+<dd>
+  Themed text widget.
+</dd>
+
+          <dt id="AppTextButton">
+  <span class="name "><a href="../mobintix_ui_kit/AppTextButton-class.html">AppTextButton</a></span> 
+
+</dt>
+<dd>
+  Themed text button component.
+</dd>
+
+          <dt id="AppTextField">
+  <span class="name "><a href="../mobintix_ui_kit/AppTextField-class.html">AppTextField</a></span> 
+
+</dt>
+<dd>
+  Themed text field component.
+</dd>
+
+          <dt id="AppTheme">
+  <span class="name "><a href="../mobintix_ui_kit/AppTheme-class.html">AppTheme</a></span> 
+
+</dt>
+<dd>
+  Main theme class that contains all themed properties.
+</dd>
+
+          <dt id="AppThemeScope">
+  <span class="name "><a href="../mobintix_ui_kit/AppThemeScope-class.html">AppThemeScope</a></span> 
+
+</dt>
+<dd>
+  InheritedWidget for providing AppTheme to the widget tree.
+</dd>
+
+          <dt id="AppTypography">
+  <span class="name "><a href="../mobintix_ui_kit/AppTypography-class.html">AppTypography</a></span> 
+
+</dt>
+<dd>
+  Typography configuration for the application theme.
+</dd>
+
+          <dt id="AppVerticalDivider">
+  <span class="name "><a href="../mobintix_ui_kit/AppVerticalDivider-class.html">AppVerticalDivider</a></span> 
+
+</dt>
+<dd>
+  Themed vertical divider.
+</dd>
+
+          <dt id="BottomSheetOption">
+  <span class="name "><a href="../mobintix_ui_kit/BottomSheetOption-class.html">BottomSheetOption</a></span> 
+
+</dt>
+<dd>
+  Bottom sheet option item.
+</dd>
+
+          <dt id="CountryCode">
+  <span class="name "><a href="../mobintix_ui_kit/CountryCode-class.html">CountryCode</a></span> 
+
+</dt>
+<dd>
+  Country code data.
+</dd>
+
+          <dt id="CountryCodes">
+  <span class="name "><a href="../mobintix_ui_kit/CountryCodes-class.html">CountryCodes</a></span> 
+
+</dt>
+<dd>
+  Common country codes.
+</dd>
+
+          <dt id="DividerWithText">
+  <span class="name "><a href="../mobintix_ui_kit/DividerWithText-class.html">DividerWithText</a></span> 
+
+</dt>
+<dd>
+  Divider with text in the middle
+</dd>
+
+          <dt id="EmptyState">
+  <span class="name "><a href="../mobintix_ui_kit/EmptyState-class.html">EmptyState</a></span> 
+
+</dt>
+<dd>
+  Empty state widget for when there's no data to display.
+</dd>
+
+          <dt id="ErrorState">
+  <span class="name "><a href="../mobintix_ui_kit/ErrorState-class.html">ErrorState</a></span> 
+
+</dt>
+<dd>
+  Error state widget for displaying errors.
+</dd>
+
+          <dt id="HSpace">
+  <span class="name "><a href="../mobintix_ui_kit/HSpace-class.html">HSpace</a></span> 
+
+</dt>
+<dd>
+  Horizontal spacing widget.
+</dd>
+
+          <dt id="InfoCard">
+  <span class="name "><a href="../mobintix_ui_kit/InfoCard-class.html">InfoCard</a></span> 
+
+</dt>
+<dd>
+  Information card with icon, title, and optional value.
+</dd>
+
+          <dt id="ListDetailCard">
+  <span class="name "><a href="../mobintix_ui_kit/ListDetailCard-class.html">ListDetailCard</a></span> 
+
+</dt>
+<dd>
+  A generic list-detail card with a leading widget, title/subtitle column,
+and an optional trailing widget.
+</dd>
+
+          <dt id="LoadingIndicator">
+  <span class="name "><a href="../mobintix_ui_kit/LoadingIndicator-class.html">LoadingIndicator</a></span> 
+
+</dt>
+<dd>
+  Themed loading indicator.
+</dd>
+
+          <dt id="LoadingOverlay">
+  <span class="name "><a href="../mobintix_ui_kit/LoadingOverlay-class.html">LoadingOverlay</a></span> 
+
+</dt>
+<dd>
+  Full-screen loading overlay.
+</dd>
+
+          <dt id="NotificationBadge">
+  <span class="name "><a href="../mobintix_ui_kit/NotificationBadge-class.html">NotificationBadge</a></span> 
+
+</dt>
+<dd>
+  Notification badge (dot or count)
+</dd>
+
+          <dt id="PasswordTextField">
+  <span class="name "><a href="../mobintix_ui_kit/PasswordTextField-class.html">PasswordTextField</a></span> 
+
+</dt>
+<dd>
+  Password text field with visibility toggle.
+</dd>
+
+          <dt id="PhoneField">
+  <span class="name "><a href="../mobintix_ui_kit/PhoneField-class.html">PhoneField</a></span> 
+
+</dt>
+<dd>
+  Phone number input field with country code selector.
+</dd>
+
+          <dt id="PinInput">
+  <span class="name "><a href="../mobintix_ui_kit/PinInput-class.html">PinInput</a></span> 
+
+</dt>
+<dd>
+  PIN input field for OTP, passcode, etc.
+</dd>
+
+          <dt id="Responsive">
+  <span class="name "><a href="../mobintix_ui_kit/Responsive-class.html">Responsive</a></span> 
+
+</dt>
+<dd>
+  Lightweight responsive utilities using <a href="https://api.flutter.dev/flutter/widgets/MediaQuery/sizeOf.html">MediaQuery.sizeOf</a>.
+</dd>
+
+          <dt id="ResponsiveBuilder">
+  <span class="name "><a href="../mobintix_ui_kit/ResponsiveBuilder-class.html">ResponsiveBuilder</a></span> 
+
+</dt>
+<dd>
+  Widget that rebuilds with the current <a href="../mobintix_ui_kit/ScreenSize.html">ScreenSize</a>.
+</dd>
+
+          <dt id="SafeContent">
+  <span class="name "><a href="../mobintix_ui_kit/SafeContent-class.html">SafeContent</a></span> 
+
+</dt>
+<dd>
+  Safe area wrapper with consistent horizontal padding.
+</dd>
+
+          <dt id="SearchField">
+  <span class="name "><a href="../mobintix_ui_kit/SearchField-class.html">SearchField</a></span> 
+
+</dt>
+<dd>
+  Themed search field component.
+</dd>
+
+          <dt id="ShimmerBox">
+  <span class="name "><a href="../mobintix_ui_kit/ShimmerBox-class.html">ShimmerBox</a></span> 
+
+</dt>
+<dd>
+  Shimmer placeholder box.
+</dd>
+
+          <dt id="ShimmerCard">
+  <span class="name "><a href="../mobintix_ui_kit/ShimmerCard-class.html">ShimmerCard</a></span> 
+
+</dt>
+<dd>
+  Shimmer placeholder for cards.
+</dd>
+
+          <dt id="ShimmerListItem">
+  <span class="name "><a href="../mobintix_ui_kit/ShimmerListItem-class.html">ShimmerListItem</a></span> 
+
+</dt>
+<dd>
+  Shimmer placeholder for list items.
+</dd>
+
+          <dt id="ShimmerLoading">
+  <span class="name "><a href="../mobintix_ui_kit/ShimmerLoading-class.html">ShimmerLoading</a></span> 
+
+</dt>
+<dd>
+  Shimmer loading placeholder.
+</dd>
+
+          <dt id="ShimmerText">
+  <span class="name "><a href="../mobintix_ui_kit/ShimmerText-class.html">ShimmerText</a></span> 
+
+</dt>
+<dd>
+  Shimmer placeholder for text lines.
+</dd>
+
+          <dt id="StatusAvatar">
+  <span class="name "><a href="../mobintix_ui_kit/StatusAvatar-class.html">StatusAvatar</a></span> 
+
+</dt>
+<dd>
+  Avatar with online status indicator.
+</dd>
+
+          <dt id="ThemeBuilder">
+  <span class="name "><a href="../mobintix_ui_kit/ThemeBuilder-class.html">ThemeBuilder</a></span> 
+
+</dt>
+<dd>
+  Builder widget for theme-aware building.
+</dd>
+
+          <dt id="VSpace">
+  <span class="name "><a href="../mobintix_ui_kit/VSpace-class.html">VSpace</a></span> 
+
+</dt>
+<dd>
+  Vertical spacing widget.
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="enums">
+      <h2>Enums</h2>
+      <dl>
+          <dt id="AppButtonSize">
+  <span class="name "><a href="../mobintix_ui_kit/AppButtonSize.html">AppButtonSize</a></span> 
+
+</dt>
+<dd>
+  Button sizes
+</dd>
+
+          <dt id="AppButtonVariant">
+  <span class="name "><a href="../mobintix_ui_kit/AppButtonVariant.html">AppButtonVariant</a></span> 
+
+</dt>
+<dd>
+  Button variants
+</dd>
+
+          <dt id="AppTextStyle">
+  <span class="name "><a href="../mobintix_ui_kit/AppTextStyle.html">AppTextStyle</a></span> 
+
+</dt>
+<dd>
+  Text style variants.
+</dd>
+
+          <dt id="AvatarSize">
+  <span class="name "><a href="../mobintix_ui_kit/AvatarSize.html">AvatarSize</a></span> 
+
+</dt>
+<dd>
+  Avatar sizes
+</dd>
+
+          <dt id="BadgeSize">
+  <span class="name "><a href="../mobintix_ui_kit/BadgeSize.html">BadgeSize</a></span> 
+
+</dt>
+<dd>
+  Badge sizes
+</dd>
+
+          <dt id="BadgeVariant">
+  <span class="name "><a href="../mobintix_ui_kit/BadgeVariant.html">BadgeVariant</a></span> 
+
+</dt>
+<dd>
+  Badge variants
+</dd>
+
+          <dt id="ScreenSize">
+  <span class="name "><a href="../mobintix_ui_kit/ScreenSize.html">ScreenSize</a></span> 
+
+</dt>
+<dd>
+  Five-tier breakpoint system.
+</dd>
+
+          <dt id="ToastType">
+  <span class="name "><a href="../mobintix_ui_kit/ToastType.html">ToastType</a></span> 
+
+</dt>
+<dd>
+  Toast type for different visual styles.
+</dd>
+
+      </dl>
+    </section>
+
+
+
+    <section class="summary offset-anchor" id="extensions">
+      <h2>Extensions</h2>
+      <dl>
+          <dt id="AppTextStyleContext">
+  <span class="name "><a href="../mobintix_ui_kit/AppTextStyleContext.html">AppTextStyleContext</a></span>
+  on <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>
+  
+
+</dt>
+<dd>
+  Convenience extension for quick <a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a> access from <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>.
+</dd>
+
+          <dt id="AppThemeContext">
+  <span class="name "><a href="../mobintix_ui_kit/AppThemeContext.html">AppThemeContext</a></span>
+  on <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>
+  
+
+</dt>
+<dd>
+  Extension for easy theme access from BuildContext.
+</dd>
+
+          <dt id="ResponsiveContext">
+  <span class="name "><a href="../mobintix_ui_kit/ResponsiveContext.html">ResponsiveContext</a></span>
+  on <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>
+  
+
+</dt>
+<dd>
+  Convenience extensions on <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>.
+</dd>
+
+      </dl>
+    </section>
+
+
+
+    <section class="summary offset-anchor" id="functions">
+      <h2>Functions</h2>
+      <dl class="callables">
+          <dt id="showAppBottomSheet" class="callable">
+  <span class="name"><a href="../mobintix_ui_kit/showAppBottomSheet.html">showAppBottomSheet</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="showAppBottomSheet-param-context"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showAppBottomSheet-param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="showAppBottomSheet-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showAppBottomSheet-param-isDismissible"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDismissible</span> = <span class="default-value">true</span>, </span><span class="parameter" id="showAppBottomSheet-param-enableDrag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enableDrag</span> = <span class="default-value">true</span>, </span><span class="parameter" id="showAppBottomSheet-param-isScrollControlled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isScrollControlled</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Show a themed bottom sheet on mobile, or a centered dialog on
+tablet / desktop / web.
+  
+
+</dd>
+
+          <dt id="showAppDialog" class="callable">
+  <span class="name"><a href="../mobintix_ui_kit/showAppDialog.html">showAppDialog</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="showAppDialog-param-context"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showAppDialog-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showAppDialog-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="showAppDialog-param-content"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">content</span>, </span><span class="parameter" id="showAppDialog-param-primaryActionLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">primaryActionLabel</span>, </span><span class="parameter" id="showAppDialog-param-onPrimaryAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onPrimaryAction</span>, </span><span class="parameter" id="showAppDialog-param-secondaryActionLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">secondaryActionLabel</span>, </span><span class="parameter" id="showAppDialog-param-onSecondaryAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onSecondaryAction</span>, </span><span class="parameter" id="showAppDialog-param-barrierDismissible"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">barrierDismissible</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Show a themed dialog.
+  
+
+</dd>
+
+          <dt id="showAppToast" class="callable">
+  <span class="name"><a href="../mobintix_ui_kit/showAppToast.html">showAppToast</a></span><span class="signature">(<wbr><span class="parameter" id="showAppToast-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showAppToast-param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="showAppToast-param-type"><span class="type-annotation"><a href="../mobintix_ui_kit/ToastType.html">ToastType</a></span> <span class="parameter-name">type</span> = <span class="default-value">ToastType.info</span>, </span><span class="parameter" id="showAppToast-param-duration"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">duration</span> = <span class="default-value">const Duration(seconds: 3)</span>, </span><span class="parameter" id="showAppToast-param-onAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onAction</span>, </span><span class="parameter" id="showAppToast-param-actionLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">actionLabel</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Show a themed toast message.
+  
+
+</dd>
+
+          <dt id="showConfirmDialog" class="callable">
+  <span class="name"><a href="../mobintix_ui_kit/showConfirmDialog.html">showConfirmDialog</a></span><span class="signature">(<wbr>{<span class="parameter" id="showConfirmDialog-param-context"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showConfirmDialog-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showConfirmDialog-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="showConfirmDialog-param-confirmLabel"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">confirmLabel</span>, </span><span class="parameter" id="showConfirmDialog-param-cancelLabel"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cancelLabel</span>, </span><span class="parameter" id="showConfirmDialog-param-isDangerous"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDangerous</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Show a confirmation dialog.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">mobintix_ui_kit</a></li>
+    <li class="self-crumb">mobintix_ui_kit.dart</li>
+</ol>
+
+    <h5><span class="package-name">mobintix_ui_kit</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="../mobintix_ui_kit/">mobintix_ui_kit</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+    <h5>mobintix_ui_kit library</h5>
+  </div><!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    mobintix_ui_kit
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
