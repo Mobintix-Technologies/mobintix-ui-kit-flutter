@@ -12,6 +12,8 @@ import 'screens/misc/misc_example.dart';
 import 'screens/navigation/navigation_example.dart';
 import 'screens/progress/progress_example.dart';
 import 'screens/selection/selection_example.dart';
+import 'screens/pickers/pickers_example.dart';
+import 'screens/advanced/advanced_example.dart';
 import 'screens/theme/theme_example.dart';
 import 'screens/typography/typography_example.dart';
 
@@ -59,6 +61,8 @@ class _UiKitExampleAppState extends State<UiKitExampleApp> {
           '/selection': (_) => const SelectionExample(),
           '/navigation': (_) => const NavigationExample(),
           '/progress': (_) => const ProgressExample(),
+          '/pickers': (_) => const PickersExample(),
+          '/advanced': (_) => const AdvancedExample(),
           '/theme': (_) => const ThemeExample(),
         },
       ),
@@ -181,6 +185,20 @@ class _HomeScreen extends StatelessWidget {
               subtitle: 'Progress bars, themed snackbar variants',
               color: colors.error,
               onTap: () => _push(context, const ProgressExample()),
+            ),
+            _CategoryTile(
+              icon: Icons.tune,
+              title: 'Pickers & Sliders',
+              subtitle: 'Date, time, slider, range, rating, segmented',
+              color: colors.secondary,
+              onTap: () => _push(context, const PickersExample()),
+            ),
+            _CategoryTile(
+              icon: Icons.auto_awesome,
+              title: 'Advanced',
+              subtitle: 'Stepper, banner, counter, skeleton, clipboard...',
+              color: colors.warning,
+              onTap: () => _push(context, const AdvancedExample()),
             ),
             _CategoryTile(
               icon: Icons.widgets_outlined,
