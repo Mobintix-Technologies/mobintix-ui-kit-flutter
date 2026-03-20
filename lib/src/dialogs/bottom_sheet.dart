@@ -93,6 +93,9 @@ Future<T?> showAppBottomSheet<T>({
 }
 
 /// Bottom sheet option item.
+///
+/// Set [autoDismiss] to `false` if the caller needs to control when the
+/// sheet is dismissed (e.g. to show a confirmation dialog first).
 class BottomSheetOption extends StatelessWidget {
   final IconData? icon;
   final String label;
@@ -100,6 +103,7 @@ class BottomSheetOption extends StatelessWidget {
   final VoidCallback onTap;
   final Color? iconColor;
   final bool isDestructive;
+  final bool autoDismiss;
 
   const BottomSheetOption({
     super.key,
@@ -109,6 +113,7 @@ class BottomSheetOption extends StatelessWidget {
     required this.onTap,
     this.iconColor,
     this.isDestructive = false,
+    this.autoDismiss = true,
   });
 
   @override
@@ -138,7 +143,7 @@ class BottomSheetOption extends StatelessWidget {
               )
             : null,
         onTap: () {
-          Navigator.of(context).pop();
+          if (autoDismiss) Navigator.of(context).pop();
           onTap();
         },
         contentPadding: EdgeInsets.symmetric(horizontal: spacing.lg),

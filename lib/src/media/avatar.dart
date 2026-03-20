@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -20,6 +19,7 @@ class AppAvatar extends StatelessWidget {
   final Color? backgroundColor;
   final VoidCallback? onTap;
   final bool showBorder;
+  final String? semanticLabel;
 
   const AppAvatar({
     super.key,
@@ -29,6 +29,7 @@ class AppAvatar extends StatelessWidget {
     this.backgroundColor,
     this.onTap,
     this.showBorder = false,
+    this.semanticLabel,
   });
 
   @override
@@ -62,24 +63,17 @@ class AppAvatar extends StatelessWidget {
     Widget avatar;
 
     if (imageUrl != null && imageUrl!.isNotEmpty) {
-      avatar = CachedNetworkImage(
-        imageUrl: imageUrl!,
+      avatar = Image.network(
+        imageUrl!,
         width: dimension,
         height: dimension,
         fit: BoxFit.cover,
-        placeholder: (context, url) =>
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return _buildInitials(context, dimension, fontSize);
+        },
+        errorBuilder: (context, error, stackTrace) =>
             _buildInitials(context, dimension, fontSize),
-        errorWidget: (context, url, error) =>
-            _buildInitials(context, dimension, fontSize),
-        imageBuilder: (context, imageProvider) => Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              image: imageProvider,
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
       );
     } else {
       avatar = _buildInitials(context, dimension, fontSize);
@@ -109,7 +103,7 @@ class AppAvatar extends StatelessWidget {
     }
 
     return Semantics(
-      label: name != null ? 'Avatar for $name' : 'Avatar',
+      label: semanticLabel ?? name,
       image: imageUrl != null && imageUrl!.isNotEmpty,
       button: onTap != null,
       child: result,
@@ -174,12 +168,13 @@ class AppAvatar extends StatelessWidget {
   }
 }
 
-/// Avatar with online status indicator
+/// Avatar with online status indicator.
 class StatusAvatar extends StatelessWidget {
   final String? imageUrl;
   final String? name;
   final AvatarSize size;
   final bool isOnline;
+  final String? semanticLabel;
 
   const StatusAvatar({
     super.key,
@@ -187,36 +182,39 @@ class StatusAvatar extends StatelessWidget {
     this.name,
     this.size = AvatarSize.medium,
     this.isOnline = false,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
+    final sizing = theme.sizing;
+    final spacing = theme.spacing;
 
     double indicatorSize;
     double offset;
 
     switch (size) {
       case AvatarSize.small:
-        indicatorSize = 8;
+        indicatorSize = spacing.sm;
         offset = 0;
         break;
       case AvatarSize.medium:
-        indicatorSize = 10;
+        indicatorSize = spacing.sm + spacing.xxs;
         offset = 0;
         break;
       case AvatarSize.large:
-        indicatorSize = 12;
-        offset = 2;
+        indicatorSize = spacing.md;
+        offset = spacing.xxs;
         break;
       case AvatarSize.xlarge:
-        indicatorSize = 16;
-        offset = 4;
+        indicatorSize = sizing.iconXs;
+        offset = spacing.xs;
         break;
     }
 
     return Semantics(
-      label: '${name ?? 'User'}, ${isOnline ? 'online' : 'offline'}',
+      label: semanticLabel ?? name,
       child: Stack(
         children: [
           AppAvatar(

@@ -3,48 +3,42 @@ import 'package:flutter/material.dart';
 import '../theme/theme_scope.dart';
 import 'app_card.dart';
 
-/// Transaction type for determining display style.
-enum TransactionType {
-  credit,
-  debit,
-  transfer,
-  refund,
-}
-
-/// Transaction status for display.
-enum TransactionStatus {
-  pending,
-  completed,
-  failed,
-  cancelled,
-}
-
-/// Card for displaying transaction information.
-class TransactionCard extends StatelessWidget {
+/// A generic list-detail card with a leading widget, title/subtitle column,
+/// and an optional trailing widget.
+///
+/// This replaces the previous domain-specific `TransactionCard` with a
+/// reusable layout that works for any list item (transactions, orders,
+/// notifications, contacts, etc.).
+///
+/// ```dart
+/// ListDetailCard(
+///   leading: Icon(Icons.payment),
+///   title: 'Payment received',
+///   subtitle: 'From John Doe',
+///   trailing: Text('+\$50.00'),
+///   onTap: () {},
+/// )
+/// ```
+class ListDetailCard extends StatelessWidget {
+  final Widget? leading;
   final String title;
-  final String description;
-  final String amount;
-  final TransactionType type;
-  final TransactionStatus status;
-  final DateTime? timestamp;
+  final String? subtitle;
+  final String? caption;
+  final Widget? trailing;
   final VoidCallback? onTap;
-  final IconData? icon;
+  final String? semanticLabel;
+  final Color? leadingBackgroundColor;
 
-  /// Optional formatter for the timestamp. When null, the raw [DateTime]
-  /// is not displayed. Host apps should supply a localised formatter.
-  final String Function(DateTime)? timestampFormatter;
-
-  const TransactionCard({
+  const ListDetailCard({
     super.key,
+    this.leading,
     required this.title,
-    required this.description,
-    required this.amount,
-    required this.type,
-    this.status = TransactionStatus.completed,
-    this.timestamp,
+    this.subtitle,
+    this.caption,
+    this.trailing,
     this.onTap,
-    this.icon,
-    this.timestampFormatter,
+    this.semanticLabel,
+    this.leadingBackgroundColor,
   });
 
   @override
@@ -52,136 +46,64 @@ class TransactionCard extends StatelessWidget {
     final theme = context.appTheme;
     final colors = theme.colors;
     final spacing = theme.spacing;
-    final sizing = theme.sizing;
-
-    Color amountColor;
-    String amountPrefix;
-    IconData displayIcon;
-
-    switch (type) {
-      case TransactionType.credit:
-        amountColor = colors.success;
-        amountPrefix = '+';
-        displayIcon = icon ?? Icons.arrow_downward;
-        break;
-      case TransactionType.debit:
-        amountColor = colors.error;
-        amountPrefix = '-';
-        displayIcon = icon ?? Icons.arrow_upward;
-        break;
-      case TransactionType.transfer:
-        amountColor = colors.info;
-        amountPrefix = '';
-        displayIcon = icon ?? Icons.swap_horiz;
-        break;
-      case TransactionType.refund:
-        amountColor = colors.warning;
-        amountPrefix = '+';
-        displayIcon = icon ?? Icons.replay;
-        break;
-    }
-
-    Color statusColor;
-    switch (status) {
-      case TransactionStatus.pending:
-        statusColor = colors.warning;
-        break;
-      case TransactionStatus.completed:
-        statusColor = colors.success;
-        break;
-      case TransactionStatus.failed:
-        statusColor = colors.error;
-        break;
-      case TransactionStatus.cancelled:
-        statusColor = colors.textDisabled;
-        break;
-    }
-
-    final formattedTimestamp = timestamp != null && timestampFormatter != null
-        ? timestampFormatter!(timestamp!)
-        : null;
 
     return AppCard(
       onTap: onTap,
-      semanticLabel: '$title, $amountPrefix$amount, ${status.name}',
+      semanticLabel: semanticLabel ?? title,
       padding: EdgeInsets.all(spacing.md),
       child: Row(
         children: [
-          Container(
-            padding: EdgeInsets.all(spacing.sm),
-            decoration: BoxDecoration(
-              color: amountColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(theme.radius.md),
-            ),
-            child: Icon(
-              displayIcon,
-              color: amountColor,
-              size: sizing.iconSm,
-            ),
-          ),
-          SizedBox(width: spacing.md),
+          if (leading != null) ...[
+            if (leadingBackgroundColor != null)
+              Container(
+                padding: EdgeInsets.all(spacing.sm),
+                decoration: BoxDecoration(
+                  color: leadingBackgroundColor!.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(theme.radius.md),
+                ),
+                child: leading,
+              )
+            else
+              leading!,
+            SizedBox(width: spacing.md),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: theme.typography.bodyMedium,
-                          fontWeight: FontWeight.w600,
-                          color: colors.textPrimary,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    if (status != TransactionStatus.completed)
-                      Container(
-                        width: 8,
-                        height: 8,
-                        margin: EdgeInsets.only(left: spacing.xs),
-                        decoration: BoxDecoration(
-                          color: statusColor,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                  ],
-                ),
-                SizedBox(height: spacing.xxs),
                 Text(
-                  description,
-                  style: TextStyle(
-                    fontSize: theme.typography.bodySmall,
-                    color: colors.textSecondary,
+                  title,
+                  style: theme.typography.bodyMediumStyle.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: colors.textPrimary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                if (formattedTimestamp != null)
-                  Padding(
-                    padding: EdgeInsets.only(top: spacing.xxs),
-                    child: Text(
-                      formattedTimestamp,
-                      style: TextStyle(
-                        fontSize: theme.typography.labelSmall,
-                        color: colors.textDisabled,
-                      ),
+                if (subtitle != null) ...[
+                  SizedBox(height: spacing.xxs),
+                  Text(
+                    subtitle!,
+                    style: theme.typography.bodySmallStyle.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+                if (caption != null) ...[
+                  SizedBox(height: spacing.xxs),
+                  Text(
+                    caption!,
+                    style: theme.typography.labelSmallStyle.copyWith(
+                      color: colors.textDisabled,
                     ),
                   ),
+                ],
               ],
             ),
           ),
-          Text(
-            '$amountPrefix$amount',
-            style: TextStyle(
-              fontSize: theme.typography.bodyMedium,
-              fontWeight: FontWeight.w600,
-              color: amountColor,
-            ),
-          ),
+          if (trailing != null) trailing!,
         ],
       ),
     );

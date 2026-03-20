@@ -46,45 +46,51 @@ void main() {
     });
   });
 
-  group('TransactionCard', () {
-    testWidgets('renders title and amount', (tester) async {
+  group('ListDetailCard', () {
+    testWidgets('renders title and trailing', (tester) async {
       await tester.pumpWidget(wrapWithTheme(
-        const TransactionCard(
+        const ListDetailCard(
           title: 'Coffee',
-          description: 'Starbucks',
-          amount: '\$4.50',
-          type: TransactionType.debit,
+          subtitle: 'Starbucks',
+          trailing: Text('-\$4.50'),
         ),
       ));
       expect(find.text('Coffee'), findsOneWidget);
       expect(find.text('-\$4.50'), findsOneWidget);
     });
 
-    testWidgets('renders timestamp when formatter provided', (tester) async {
+    testWidgets('renders caption when provided', (tester) async {
       await tester.pumpWidget(wrapWithTheme(
-        TransactionCard(
+        const ListDetailCard(
           title: 'Payment',
-          description: 'Desc',
-          amount: '\$10',
-          type: TransactionType.credit,
-          timestamp: DateTime(2026, 1, 15),
-          timestampFormatter: (dt) => 'Jan 15',
+          subtitle: 'Desc',
+          caption: 'Jan 15',
         ),
       ));
       expect(find.text('Jan 15'), findsOneWidget);
     });
 
-    testWidgets('does not render timestamp without formatter', (tester) async {
+    testWidgets('renders leading widget', (tester) async {
       await tester.pumpWidget(wrapWithTheme(
-        TransactionCard(
-          title: 'Payment',
-          description: 'Desc',
-          amount: '\$10',
-          type: TransactionType.credit,
-          timestamp: DateTime(2026, 1, 15),
+        const ListDetailCard(
+          leading: Icon(Icons.star),
+          title: 'Favourite',
         ),
       ));
-      expect(find.text('Jan 15'), findsNothing);
+      expect(find.byIcon(Icons.star), findsOneWidget);
+    });
+
+    testWidgets('uses semantic label', (tester) async {
+      await tester.pumpWidget(wrapWithTheme(
+        const ListDetailCard(
+          title: 'Item',
+          semanticLabel: 'Custom label',
+        ),
+      ));
+      final semantics = find.byWidgetPredicate(
+        (w) => w is Semantics && w.properties.label == 'Custom label',
+      );
+      expect(semantics, findsOneWidget);
     });
   });
 }

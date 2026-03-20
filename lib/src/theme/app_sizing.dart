@@ -81,6 +81,25 @@ class AppSizing extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() => {
+        'buttonHeightSm': buttonHeightSm,
+        'buttonHeightMd': buttonHeightMd,
+        'buttonHeightLg': buttonHeightLg,
+        'iconXs': iconXs,
+        'iconSm': iconSm,
+        'iconMd': iconMd,
+        'iconLg': iconLg,
+        'avatarSm': avatarSm,
+        'avatarMd': avatarMd,
+        'avatarLg': avatarLg,
+        'avatarXl': avatarXl,
+        'minTapTarget': minTapTarget,
+        'dialogMaxWidth': dialogMaxWidth,
+        'focusBorderWidth': focusBorderWidth,
+        'dragHandleWidth': dragHandleWidth,
+        'dragHandleHeight': dragHandleHeight,
+      };
+
   AppSizing copyWith({
     double? buttonHeightSm,
     double? buttonHeightMd,

@@ -88,6 +88,45 @@ extension AppThemeContext on BuildContext {
   AppSizing get appSizing => appTheme.sizing;
 }
 
+/// Convenience extension for quick [TextStyle] access from [BuildContext].
+///
+/// Returns pre-built styles with the default text color applied:
+/// ```dart
+/// Text('Hello', style: context.bodyMediumStyle)
+/// ```
+extension AppTextStyleContext on BuildContext {
+  TextStyle get displayLargeStyle =>
+      appTypography.displayLargeStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get displayMediumStyle =>
+      appTypography.displayMediumStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get displaySmallStyle =>
+      appTypography.displaySmallStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get headlineLargeStyle =>
+      appTypography.headlineLargeStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get headlineMediumStyle =>
+      appTypography.headlineMediumStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get headlineSmallStyle =>
+      appTypography.headlineSmallStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get titleLargeStyle =>
+      appTypography.titleLargeStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get titleMediumStyle =>
+      appTypography.titleMediumStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get titleSmallStyle =>
+      appTypography.titleSmallStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get bodyLargeStyle =>
+      appTypography.bodyLargeStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get bodyMediumStyle =>
+      appTypography.bodyMediumStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get bodySmallStyle =>
+      appTypography.bodySmallStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get labelLargeStyle =>
+      appTypography.labelLargeStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get labelMediumStyle =>
+      appTypography.labelMediumStyle.copyWith(color: appColors.textPrimary);
+  TextStyle get labelSmallStyle =>
+      appTypography.labelSmallStyle.copyWith(color: appColors.textPrimary);
+}
+
 /// Builder widget for theme-aware building.
 ///
 /// Alternative to using context extensions when you need the theme

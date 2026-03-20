@@ -151,6 +151,128 @@ class AppTypography extends Equatable {
     );
   }
 
+  // ── Ready-made TextStyle getters ──────────────────────────────────
+
+  TextStyle get displayLargeStyle => TextStyle(
+        fontFamily: displayFontFamily ?? fontFamily,
+        fontSize: displayLarge,
+        fontWeight: FontWeight.w400,
+        height: displayLineHeight,
+        letterSpacing: displayLetterSpacing,
+      );
+
+  TextStyle get displayMediumStyle => TextStyle(
+        fontFamily: displayFontFamily ?? fontFamily,
+        fontSize: displayMedium,
+        fontWeight: FontWeight.w400,
+        height: displayLineHeight,
+        letterSpacing: displayLetterSpacing,
+      );
+
+  TextStyle get displaySmallStyle => TextStyle(
+        fontFamily: displayFontFamily ?? fontFamily,
+        fontSize: displaySmall,
+        fontWeight: FontWeight.w400,
+        height: displayLineHeight,
+        letterSpacing: displayLetterSpacing,
+      );
+
+  TextStyle get headlineLargeStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: headlineLarge,
+        fontWeight: FontWeight.w600,
+        height: headlineLineHeight,
+        letterSpacing: headlineLetterSpacing,
+      );
+
+  TextStyle get headlineMediumStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: headlineMedium,
+        fontWeight: FontWeight.w600,
+        height: headlineLineHeight,
+        letterSpacing: headlineLetterSpacing,
+      );
+
+  TextStyle get headlineSmallStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: headlineSmall,
+        fontWeight: FontWeight.w600,
+        height: headlineLineHeight,
+        letterSpacing: headlineLetterSpacing,
+      );
+
+  TextStyle get titleLargeStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: titleLarge,
+        fontWeight: FontWeight.w600,
+        height: headlineLineHeight,
+        letterSpacing: headlineLetterSpacing,
+      );
+
+  TextStyle get titleMediumStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: titleMedium,
+        fontWeight: FontWeight.w600,
+        height: bodyLineHeight,
+        letterSpacing: bodyLetterSpacing,
+      );
+
+  TextStyle get titleSmallStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: titleSmall,
+        fontWeight: FontWeight.w600,
+        height: bodyLineHeight,
+        letterSpacing: bodyLetterSpacing,
+      );
+
+  TextStyle get bodyLargeStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: bodyLarge,
+        fontWeight: FontWeight.w400,
+        height: bodyLineHeight,
+        letterSpacing: bodyLetterSpacing,
+      );
+
+  TextStyle get bodyMediumStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: bodyMedium,
+        fontWeight: FontWeight.w400,
+        height: bodyLineHeight,
+        letterSpacing: bodyLetterSpacing,
+      );
+
+  TextStyle get bodySmallStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: bodySmall,
+        fontWeight: FontWeight.w400,
+        height: bodyLineHeight,
+        letterSpacing: bodyLetterSpacing,
+      );
+
+  TextStyle get labelLargeStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: labelLarge,
+        fontWeight: FontWeight.w500,
+        height: labelLineHeight,
+        letterSpacing: labelLetterSpacing,
+      );
+
+  TextStyle get labelMediumStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: labelMedium,
+        fontWeight: FontWeight.w500,
+        height: labelLineHeight,
+        letterSpacing: labelLetterSpacing,
+      );
+
+  TextStyle get labelSmallStyle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: labelSmall,
+        fontWeight: FontWeight.w500,
+        height: labelLineHeight,
+        letterSpacing: labelLetterSpacing,
+      );
+
   /// Convert to Flutter TextTheme
   TextTheme toTextTheme(Color textColor) {
     final displayFont = displayFontFamily ?? fontFamily;
@@ -278,6 +400,34 @@ class AppTypography extends Equatable {
       ),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'fontFamily': fontFamily,
+        if (displayFontFamily != null) 'displayFontFamily': displayFontFamily,
+        'displayLarge': displayLarge,
+        'displayMedium': displayMedium,
+        'displaySmall': displaySmall,
+        'headlineLarge': headlineLarge,
+        'headlineMedium': headlineMedium,
+        'headlineSmall': headlineSmall,
+        'titleLarge': titleLarge,
+        'titleMedium': titleMedium,
+        'titleSmall': titleSmall,
+        'bodyLarge': bodyLarge,
+        'bodyMedium': bodyMedium,
+        'bodySmall': bodySmall,
+        'labelLarge': labelLarge,
+        'labelMedium': labelMedium,
+        'labelSmall': labelSmall,
+        'displayLineHeight': displayLineHeight,
+        'headlineLineHeight': headlineLineHeight,
+        'bodyLineHeight': bodyLineHeight,
+        'labelLineHeight': labelLineHeight,
+        'displayLetterSpacing': displayLetterSpacing,
+        'headlineLetterSpacing': headlineLetterSpacing,
+        'bodyLetterSpacing': bodyLetterSpacing,
+        'labelLetterSpacing': labelLetterSpacing,
+      };
 
   AppTypography copyWith({
     String? fontFamily,

@@ -1,17 +1,12 @@
-<!-- 
-  Badges will activate once the package is published on pub.dev.
-  Replace `ui_kit` with your final package name if renamed.
--->
 [![pub package](https://img.shields.io/pub/v/mobintix_ui_kit.svg)](https://pub.dev/packages/mobintix_ui_kit)
 [![pub points](https://img.shields.io/pub/points/mobintix_ui_kit)](https://pub.dev/packages/mobintix_ui_kit/score)
 [![likes](https://img.shields.io/pub/likes/mobintix_ui_kit)](https://pub.dev/packages/mobintix_ui_kit)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/mobintix-tech/ui_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mobintix-tech/ui_kit/actions/workflows/ci.yml)
 
 # Mobintix UI Kit
 
 A fully configurable, theme-driven Flutter UI kit with responsive breakpoints,
-design tokens, accessibility support, and 30+ production-ready widgets for
+design tokens, accessibility support, and **50+ production-ready widgets** for
 building consistent cross-platform apps.
 
 ## Features
@@ -26,8 +21,8 @@ building consistent cross-platform apps.
   JSON-driven white-label customization.
 - **Accessibility** — Semantics on all interactive widgets, reduced-motion
   support, minimum 48dp tap targets.
-- **30+ Widgets** — Buttons, inputs, cards, dialogs, feedback states, media,
-  typography, badges, shimmer loading, and more.
+- **50+ Widgets** — Buttons, inputs, selection controls, pickers, sliders,
+  cards, navigation, feedback, media, typography, and more.
 - **Zero App-Level Coupling** — No routing, state management, or business logic
   leaks. Drop into any host app.
 
@@ -39,7 +34,7 @@ Add `mobintix_ui_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mobintix_ui_kit: ^0.0.1
+  mobintix_ui_kit: ^0.0.2
 ```
 
 Then run:
@@ -82,7 +77,7 @@ final sizing = context.appSizing;
 final durations = context.appDurations;
 ```
 
-## Usage
+## Usage Examples
 
 ### Buttons
 
@@ -110,6 +105,30 @@ AppTextField(
 )
 ```
 
+### Selection Controls
+
+```dart
+AppSwitch(
+  value: isDarkMode,
+  label: 'Dark Mode',
+  onChanged: (v) => setState(() => isDarkMode = v),
+)
+
+AppCheckbox(
+  value: agreeToTerms,
+  label: 'I agree to terms',
+  onChanged: (v) => setState(() => agreeToTerms = v ?? false),
+)
+
+AppDropdown<String>(
+  label: 'Country',
+  value: selected,
+  items: countries,
+  itemLabel: (c) => c,
+  onChanged: (v) => setState(() => selected = v),
+)
+```
+
 ### Cards
 
 ```dart
@@ -121,10 +140,28 @@ InfoCard(
 )
 ```
 
+### Feedback
+
+```dart
+AppBanner(
+  message: 'Profile updated successfully!',
+  variant: BannerVariant.success,
+)
+
+AppSnackBar.success(context, message: 'Saved!');
+```
+
 ### Responsive Layout
 
 ```dart
 final columns = Responsive.value<int>(context, xs: 1, md: 2, lg: 3);
+
+ResponsiveGrid(
+  crossAxisCountXs: 1,
+  crossAxisCountMd: 2,
+  crossAxisCountLg: 3,
+  children: items.map((i) => ItemCard(item: i)).toList(),
+)
 ```
 
 ### JSON-Driven Theming
@@ -150,44 +187,10 @@ If your project uses a prefix (e.g. `PC`, `RD`) for widgets, create a single
 import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 export 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
-// ── Buttons ──
 typedef PCButton = AppButton;
-typedef PCIconButton = AppIconButton;
-typedef PCTextButton = AppTextButton;
-
-// ── Inputs ──
 typedef PCTextField = AppTextField;
-typedef PCPinInput = PinInput;
-typedef PCSearchField = SearchField;
-typedef PCPhoneField = PhoneField;
-
-// ── Cards ──
 typedef PCCard = AppCard;
-typedef PCInfoCard = InfoCard;
-typedef PCTransactionCard = TransactionCard;
-
-// ── Layout ──
-typedef PCAppBar = AppAppBar;
-
-// ── Feedback ──
-typedef PCLoadingIndicator = LoadingIndicator;
-typedef PCEmptyState = EmptyState;
-typedef PCErrorState = ErrorState;
-
-// ── Dialogs ──
-typedef PCDialog = AppDialog;
-
-// ── Media ──
-typedef PCImage = AppImage;
-typedef PCAvatar = AppAvatar;
-
-// ── Typography ──
-typedef PCText = AppText;
-
-// ── Misc ──
-typedef PCDivider = AppDivider;
-typedef PCBadge = AppBadge;
-typedef PCShimmerLoading = ShimmerLoading;
+// ... add all widgets your app needs
 ```
 
 Then import `brand.dart` instead of the package directly:
@@ -195,13 +198,10 @@ Then import `brand.dart` instead of the package directly:
 ```dart
 import 'package:my_app/brand.dart';
 
-PCAppBar(title: 'Dashboard');
 PCButton.primary(text: 'Save', onPressed: () {});
 ```
 
-To switch from `PC` to `RD`, only `brand.dart` needs updating.
-
-## Components
+## Full Widget Catalog
 
 ### Theme Tokens
 
@@ -215,19 +215,22 @@ To switch from `PC` to `RD`, only `brand.dart` needs updating.
 | `AppDurations` | `context.appDurations` | Animation duration tokens |
 | `AppSizing` | `context.appSizing` | Button heights, icon sizes, avatars |
 
-### Widgets
+### Widgets (50+)
 
-| Category | Widgets |
-|---|---|
-| **Buttons** | `AppButton`, `AppIconButton`, `AppTextButton` |
-| **Inputs** | `AppTextField`, `PasswordTextField`, `PinInput`, `SearchField`, `PhoneField` |
-| **Cards** | `AppCard`, `InfoCard`, `TransactionCard` |
-| **Layout** | `VSpace`, `HSpace`, `SafeContent`, `AppAppBar` |
-| **Feedback** | `LoadingIndicator`, `LoadingOverlay`, `EmptyState`, `ErrorState`, `showAppToast` |
-| **Dialogs** | `showAppDialog`, `showConfirmDialog`, `showAppBottomSheet` |
-| **Media** | `AppImage`, `AppAvatar`, `StatusAvatar` |
-| **Typography** | `AppText` (all Material 3 text styles) |
-| **Misc** | `AppDivider`, `AppBadge`, `NotificationBadge`, `ShimmerLoading` |
+| Category | Widgets | Count |
+|---|---|:---:|
+| **Buttons** | `AppButton`, `AppIconButton`, `AppTextButton` | 3 |
+| **Inputs** | `AppTextField`, `PasswordTextField`, `PinInput`, `SearchField`, `PhoneField` | 5 |
+| **Selection** | `AppSwitch`, `AppCheckbox`, `AppRadioGroup`, `AppDropdown`, `AppChip`, `AppChipGroup`, `AppSegmentedControl` | 7 |
+| **Pickers & Sliders** | `AppDatePicker`, `AppTimePicker`, `AppSlider`, `AppRangeSlider`, `AppRatingBar` | 5 |
+| **Cards** | `AppCard`, `InfoCard`, `ListDetailCard` | 3 |
+| **Layout** | `VSpace`, `HSpace`, `SafeContent`, `AppAppBar`, `AppListTile`, `AppExpansionTile`, `SectionHeader`, `ResponsiveGrid`, `GradientContainer` | 9 |
+| **Navigation** | `AppTabBar`, `AppBottomNavBar` | 2 |
+| **Feedback** | `LoadingIndicator`, `LoadingOverlay`, `EmptyState`, `ErrorState`, `showAppToast`, `AppProgressBar`, `AppSnackBar`, `AppBanner`, `AppStepper`, `AppSkeleton`, `AppSkeletonParagraph` | 11 |
+| **Dialogs** | `showAppDialog`, `AppDialog`, `showConfirmDialog`, `showAppBottomSheet` | 4 |
+| **Media** | `AppImage`, `AppAvatar`, `StatusAvatar` | 3 |
+| **Typography** | `AppText` (all Material 3 text styles) | 1 |
+| **Misc** | `AppDivider`, `DividerWithText`, `AppBadge`, `NotificationBadge`, `ShimmerLoading`, `AppPopupMenu`, `AppTooltip`, `AnimatedCounter`, `AppStatusIndicator`, `AppClipboardCopy`, `AppCountdownTimer` | 11 |
 
 ### Responsive Breakpoints
 
@@ -238,6 +241,34 @@ To switch from `PC` to `RD`, only `brand.dart` needs updating.
 | md | 768–1023 dp | `context.isTablet` |
 | lg | 1024–1439 dp | `context.isDesktop` |
 | xl | >= 1440 dp | `context.isDesktop` |
+
+## Example App
+
+The `example/` directory contains a full showcase app with **15 screens**
+demonstrating every widget in the kit:
+
+```bash
+cd example
+flutter run
+```
+
+| Category | Screen |
+|---|---|
+| Buttons | Primary, secondary, outline, ghost, danger, icon, text |
+| Inputs | Text fields, password, search, PIN, phone |
+| Selection Controls | Switch, checkbox, radio, dropdown, chips |
+| Pickers & Sliders | Date, time, slider, range, rating, segmented |
+| Cards | Basic, info, list-detail |
+| Navigation & Lists | Tab bar, bottom nav, list tiles, expansion tiles |
+| Dialogs & Sheets | Alert, confirm, bottom sheet |
+| Feedback | Loading, empty, error, toasts |
+| Progress & Snackbar | Progress bars, themed snackbar variants |
+| Advanced | Stepper, banner, counter, skeleton, clipboard, tooltip... |
+| Media | Images, avatars, status avatars |
+| Typography | All Material 3 text styles |
+| Layout & Grid | Spacing, responsive grid, gradient containers |
+| Misc | Badges, dividers, shimmer, popup menu |
+| Theme Tokens | Colors, spacing, sizing, radius, shadows, durations |
 
 ## Screenshots
 
@@ -265,14 +296,23 @@ This package intentionally keeps dependencies minimal:
 | Package | Purpose |
 |---|---|
 | `equatable` | Value equality for immutable token classes |
-| `cached_network_image` | Network image caching with placeholders |
 | `shimmer` | Skeleton loading animations |
+
+## Testing
+
+The package includes **175+ widget tests** covering all components:
+
+```bash
+flutter test              # Run all tests
+flutter test --coverage   # With coverage report
+flutter analyze           # Static analysis
+```
 
 ## Additional Information
 
 - **Changelog**: See [CHANGELOG.md](CHANGELOG.md) for version history.
 - **Issues**: File bugs or feature requests on the
-  [issue tracker](https://github.com/mobintix-tech/ui_kit/issues).
+  [issue tracker](https://github.com/Mobintix-Technologies/ui_kit/issues).
 - **Contributing**: Pull requests are welcome. Please run `flutter analyze` and
   `flutter test` before submitting.
 

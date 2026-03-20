@@ -27,6 +27,12 @@ class AppDurations extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() => {
+        'fast': fast.inMilliseconds,
+        'normal': normal.inMilliseconds,
+        'slow': slow.inMilliseconds,
+      };
+
   Duration resolvedFast(bool reduceMotion) =>
       reduceMotion ? Duration.zero : fast;
 
