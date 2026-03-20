@@ -212,6 +212,16 @@ class AppTheme extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() => {
+        'isDark': isDark,
+        'colors': colors.toJson(),
+        'typography': typography.toJson(),
+        'spacing': spacing.toJson(),
+        'radius': radius.toJson(),
+        'durations': durations.toJson(),
+        'sizing': sizing.toJson(),
+      };
+
   /// Copy with new values
   AppTheme copyWith({
     AppColors? colors,
@@ -283,6 +293,16 @@ class AppRadius extends Equatable {
       full: (json['full'] as num?)?.toDouble() ?? 9999,
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'xs': xs,
+        'sm': sm,
+        'md': md,
+        'lg': lg,
+        'xl': xl,
+        'xxl': xxl,
+        'full': full,
+      };
 
   AppRadius copyWith({
     double? xs,

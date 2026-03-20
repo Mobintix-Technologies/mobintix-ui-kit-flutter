@@ -223,6 +223,44 @@ class AppColors extends Equatable {
     }
   }
 
+  static String _colorToHex(Color color) {
+    return '#${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}';
+  }
+
+  Map<String, dynamic> toJson() => {
+        'primary': _colorToHex(primary),
+        'primaryLight': _colorToHex(primaryLight),
+        'primaryDark': _colorToHex(primaryDark),
+        'onPrimary': _colorToHex(onPrimary),
+        'secondary': _colorToHex(secondary),
+        'secondaryLight': _colorToHex(secondaryLight),
+        'secondaryDark': _colorToHex(secondaryDark),
+        'onSecondary': _colorToHex(onSecondary),
+        'success': _colorToHex(success),
+        'onSuccess': _colorToHex(onSuccess),
+        'warning': _colorToHex(warning),
+        'onWarning': _colorToHex(onWarning),
+        'error': _colorToHex(error),
+        'onError': _colorToHex(onError),
+        'info': _colorToHex(info),
+        'onInfo': _colorToHex(onInfo),
+        'background': _colorToHex(background),
+        'surface': _colorToHex(surface),
+        'cardBackground': _colorToHex(cardBackground),
+        'inputBackground': _colorToHex(inputBackground),
+        'textPrimary': _colorToHex(textPrimary),
+        'textSecondary': _colorToHex(textSecondary),
+        'textDisabled': _colorToHex(textDisabled),
+        'textInverse': _colorToHex(textInverse),
+        'border': _colorToHex(border),
+        'divider': _colorToHex(divider),
+        'disabled': _colorToHex(disabled),
+        'overlay': _colorToHex(overlay),
+        'shadow': _colorToHex(shadow),
+        'onSurface': _colorToHex(onSurface),
+        'onBackground': _colorToHex(onBackground),
+      };
+
   AppColors copyWith({
     Color? primary,
     Color? primaryLight,

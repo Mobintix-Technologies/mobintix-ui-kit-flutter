@@ -87,16 +87,7 @@ class _HomeScreen extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.all(spacing.lg),
           children: [
-            Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: spacing.md),
-                child: Image.asset(
-                  'assets/logo.png',
-                  height: 48,
-                ),
-              ),
-            ),
-            const VSpace.sm(),
+            const VSpace.md(),
             AppText.headlineMedium(
               'Components',
               color: colors.textPrimary,

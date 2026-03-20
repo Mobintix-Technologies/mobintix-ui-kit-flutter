@@ -101,41 +101,63 @@ class CardsExample extends StatelessWidget {
               iconColor: colors.info,
             ),
             const VSpace.xl(),
-            _section(context, 'Transaction Cards'),
+            _section(context, 'List Detail Cards'),
             const VSpace.md(),
-            TransactionCard(
+            ListDetailCard(
+              leading: Icon(Icons.arrow_downward, color: colors.success),
+              leadingBackgroundColor: colors.success,
               title: 'Salary Deposit',
-              description: 'Monthly payroll',
-              amount: '\$5,000.00',
-              type: TransactionType.credit,
-              status: TransactionStatus.completed,
-              timestamp: DateTime.now().subtract(const Duration(hours: 2)),
-              timestampFormatter: (dt) =>
-                  '${dt.hour}:${dt.minute.toString().padLeft(2, '0')} today',
+              subtitle: 'Monthly payroll',
+              trailing: Text(
+                '+\$5,000.00',
+                style: context.bodyMediumStyle.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: colors.success,
+                ),
+              ),
             ),
             const VSpace.sm(),
-            TransactionCard(
+            ListDetailCard(
+              leading: Icon(Icons.arrow_upward, color: colors.error),
+              leadingBackgroundColor: colors.error,
               title: 'Netflix',
-              description: 'Subscription payment',
-              amount: '\$15.99',
-              type: TransactionType.debit,
-              status: TransactionStatus.completed,
+              subtitle: 'Subscription payment',
+              trailing: Text(
+                '-\$15.99',
+                style: context.bodyMediumStyle.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: colors.error,
+                ),
+              ),
             ),
             const VSpace.sm(),
-            TransactionCard(
+            ListDetailCard(
+              leading: Icon(Icons.swap_horiz, color: colors.info),
+              leadingBackgroundColor: colors.info,
               title: 'Transfer to Alice',
-              description: 'Savings split',
-              amount: '\$200.00',
-              type: TransactionType.transfer,
-              status: TransactionStatus.pending,
+              subtitle: 'Savings split',
+              caption: 'Pending',
+              trailing: Text(
+                '\$200.00',
+                style: context.bodyMediumStyle.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: colors.info,
+                ),
+              ),
             ),
             const VSpace.sm(),
-            TransactionCard(
+            ListDetailCard(
+              leading: Icon(Icons.replay, color: colors.warning),
+              leadingBackgroundColor: colors.warning,
               title: 'Amazon Refund',
-              description: 'Order #12345',
-              amount: '\$49.99',
-              type: TransactionType.refund,
-              status: TransactionStatus.completed,
+              subtitle: 'Order #12345',
+              trailing: Text(
+                '+\$49.99',
+                style: context.bodyMediumStyle.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: colors.warning,
+                ),
+              ),
               onTap: () {},
             ),
             const VSpace.xxl(),

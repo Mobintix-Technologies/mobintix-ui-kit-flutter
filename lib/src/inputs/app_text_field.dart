@@ -111,6 +111,14 @@ class AppTextField extends StatelessWidget {
     final radius = theme.radius;
     final sizing = theme.sizing;
 
+    final borderRadius = BorderRadius.circular(radius.md);
+
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: BorderSide(color: color, width: width),
+        );
+
     return TextFormField(
       controller: controller,
       focusNode: focusNode,
@@ -129,9 +137,7 @@ class AppTextField extends StatelessWidget {
       onFieldSubmitted: onSubmitted,
       onTap: onTap,
       autovalidateMode: autovalidateMode,
-      style: TextStyle(
-        fontFamily: theme.typography.fontFamily,
-        fontSize: theme.typography.bodyMedium,
+      style: theme.typography.bodyMediumStyle.copyWith(
         color: colors.textPrimary,
       ),
       decoration: InputDecoration(
@@ -150,53 +156,23 @@ class AppTextField extends StatelessWidget {
               horizontal: spacing.md,
               vertical: spacing.md,
             ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius.md),
-          borderSide: BorderSide(color: colors.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius.md),
-          borderSide: BorderSide(color: colors.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius.md),
-          borderSide: BorderSide(
-            color: colors.primary,
-            width: sizing.focusBorderWidth,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius.md),
-          borderSide: BorderSide(color: colors.error),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius.md),
-          borderSide: BorderSide(
-            color: colors.error,
-            width: sizing.focusBorderWidth,
-          ),
-        ),
-        disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radius.md),
-          borderSide: BorderSide(color: colors.border.withValues(alpha: 0.5)),
-        ),
-        labelStyle: TextStyle(
+        border: border(colors.border),
+        enabledBorder: border(colors.border),
+        focusedBorder: border(colors.primary, sizing.focusBorderWidth),
+        errorBorder: border(colors.error),
+        focusedErrorBorder: border(colors.error, sizing.focusBorderWidth),
+        disabledBorder: border(colors.border.withValues(alpha: 0.5)),
+        labelStyle: theme.typography.bodyMediumStyle.copyWith(
           color: colors.textSecondary,
-          fontFamily: theme.typography.fontFamily,
         ),
-        hintStyle: TextStyle(
+        hintStyle: theme.typography.bodyMediumStyle.copyWith(
           color: colors.textDisabled,
-          fontFamily: theme.typography.fontFamily,
         ),
-        errorStyle: TextStyle(
+        errorStyle: theme.typography.labelSmallStyle.copyWith(
           color: colors.error,
-          fontFamily: theme.typography.fontFamily,
-          fontSize: theme.typography.labelSmall,
         ),
-        helperStyle: TextStyle(
+        helperStyle: theme.typography.labelSmallStyle.copyWith(
           color: colors.textSecondary,
-          fontFamily: theme.typography.fontFamily,
-          fontSize: theme.typography.labelSmall,
         ),
       ),
     );

@@ -68,7 +68,7 @@ export 'src/inputs/phone_field.dart';
 
 export 'src/cards/app_card.dart';
 export 'src/cards/info_card.dart';
-export 'src/cards/transaction_card.dart';
+export 'src/cards/transaction_card.dart'; // ListDetailCard
 
 // ═══════════════════════════════════════════════════════════════════════════
 // COMPONENTS — LAYOUT PRIMITIVES

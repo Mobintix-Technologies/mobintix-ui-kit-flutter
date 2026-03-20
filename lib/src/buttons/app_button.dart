@@ -21,9 +21,14 @@ enum AppButtonSize {
 
 /// Main button component for the application.
 ///
+/// Supports two modes:
+/// - **Text mode:** pass [text] with optional [leadingIcon] / [trailingIcon].
+/// - **Custom mode:** pass [child] for full control over button content.
+///
 /// Always use this instead of raw ElevatedButton/TextButton.
 class AppButton extends StatelessWidget {
-  final String text;
+  final String? text;
+  final Widget? child;
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
   final AppButtonSize size;
@@ -31,10 +36,12 @@ class AppButton extends StatelessWidget {
   final bool isFullWidth;
   final IconData? leadingIcon;
   final IconData? trailingIcon;
+  final String? semanticLabel;
 
   const AppButton({
     super.key,
-    required this.text,
+    this.text,
+    this.child,
     this.onPressed,
     this.variant = AppButtonVariant.primary,
     this.size = AppButtonSize.medium,
@@ -42,62 +49,78 @@ class AppButton extends StatelessWidget {
     this.isFullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
-  });
+    this.semanticLabel,
+  }) : assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.primary({
     super.key,
-    required this.text,
+    this.text,
+    this.child,
     this.onPressed,
     this.size = AppButtonSize.medium,
     this.isLoading = false,
     this.isFullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
-  }) : variant = AppButtonVariant.primary;
+    this.semanticLabel,
+  })  : variant = AppButtonVariant.primary,
+        assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.secondary({
     super.key,
-    required this.text,
+    this.text,
+    this.child,
     this.onPressed,
     this.size = AppButtonSize.medium,
     this.isLoading = false,
     this.isFullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
-  }) : variant = AppButtonVariant.secondary;
+    this.semanticLabel,
+  })  : variant = AppButtonVariant.secondary,
+        assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.outline({
     super.key,
-    required this.text,
+    this.text,
+    this.child,
     this.onPressed,
     this.size = AppButtonSize.medium,
     this.isLoading = false,
     this.isFullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
-  }) : variant = AppButtonVariant.outline;
+    this.semanticLabel,
+  })  : variant = AppButtonVariant.outline,
+        assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.ghost({
     super.key,
-    required this.text,
+    this.text,
+    this.child,
     this.onPressed,
     this.size = AppButtonSize.medium,
     this.isLoading = false,
     this.isFullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
-  }) : variant = AppButtonVariant.ghost;
+    this.semanticLabel,
+  })  : variant = AppButtonVariant.ghost,
+        assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.danger({
     super.key,
-    required this.text,
+    this.text,
+    this.child,
     this.onPressed,
     this.size = AppButtonSize.medium,
     this.isLoading = false,
     this.isFullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
-  }) : variant = AppButtonVariant.danger;
+    this.semanticLabel,
+  })  : variant = AppButtonVariant.danger,
+        assert(text != null || child != null, 'Provide either text or child');
 
   @override
   Widget build(BuildContext context) {
@@ -140,28 +163,28 @@ class AppButton extends StatelessWidget {
     }
 
     double height;
-    double fontSize;
     double iconSize;
     EdgeInsets padding;
+    TextStyle textStyle;
 
     switch (size) {
       case AppButtonSize.small:
         height = sizing.buttonHeightSm;
-        fontSize = theme.typography.labelMedium;
         iconSize = sizing.iconXs;
         padding = EdgeInsets.symmetric(horizontal: spacing.md);
+        textStyle = theme.typography.labelMediumStyle;
         break;
       case AppButtonSize.medium:
         height = sizing.buttonHeightMd;
-        fontSize = theme.typography.labelLarge;
         iconSize = sizing.iconSm;
         padding = EdgeInsets.symmetric(horizontal: spacing.lg);
+        textStyle = theme.typography.labelLargeStyle;
         break;
       case AppButtonSize.large:
         height = sizing.buttonHeightLg;
-        fontSize = theme.typography.titleSmall;
         iconSize = sizing.iconSm;
         padding = EdgeInsets.symmetric(horizontal: spacing.xl);
+        textStyle = theme.typography.titleSmallStyle;
         break;
     }
 
@@ -194,9 +217,9 @@ class AppButton extends StatelessWidget {
       elevation: WidgetStateProperty.all(0),
     );
 
-    Widget child;
+    Widget content;
     if (isLoading) {
-      child = SizedBox(
+      content = SizedBox(
         width: iconSize,
         height: iconSize,
         child: CircularProgressIndicator(
@@ -204,6 +227,8 @@ class AppButton extends StatelessWidget {
           valueColor: AlwaysStoppedAnimation(foregroundColor),
         ),
       );
+    } else if (child != null) {
+      content = child!;
     } else {
       final List<Widget> children = [];
 
@@ -213,12 +238,8 @@ class AppButton extends StatelessWidget {
       }
 
       children.add(Text(
-        text,
-        style: TextStyle(
-          fontSize: fontSize,
-          fontWeight: FontWeight.w600,
-          fontFamily: theme.typography.fontFamily,
-        ),
+        text!,
+        style: textStyle.copyWith(fontWeight: FontWeight.w600),
       ));
 
       if (trailingIcon != null) {
@@ -226,7 +247,7 @@ class AppButton extends StatelessWidget {
         children.add(Icon(trailingIcon, size: iconSize));
       }
 
-      child = Row(
+      content = Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: children,
@@ -236,7 +257,7 @@ class AppButton extends StatelessWidget {
     Widget button = ElevatedButton(
       onPressed: isLoading ? null : onPressed,
       style: buttonStyle,
-      child: child,
+      child: content,
     );
 
     if (isFullWidth) {
@@ -251,10 +272,12 @@ class AppButton extends StatelessWidget {
       );
     }
 
+    final label = semanticLabel ?? text;
+
     return Semantics(
       button: true,
       enabled: onPressed != null && !isLoading,
-      label: isLoading ? '$text, loading' : text,
+      label: isLoading && label != null ? '$label, loading' : label,
       child: button,
     );
   }
