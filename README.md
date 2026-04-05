@@ -9,6 +9,14 @@ A fully configurable, theme-driven Flutter UI kit with responsive breakpoints,
 design tokens, accessibility support, and **50+ production-ready widgets** for
 building consistent cross-platform apps.
 
+**Consume** this package [on pub.dev](https://pub.dev/packages/mobintix_ui_kit). The
+canonical source repo may be private; bugs and discussion for users are welcome via
+[**Issues** on the public demo repository](https://github.com/Mobintix-Package/mobintix_ui_kit_demo/issues).
+
+**Try the kit:** clone the public [mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo)
+showcase app (15+ screens), run `flutter pub get` and `flutter run`. That README lists the **same
+Dart / Flutter / package versions** as this library and a copy-paste **minimal integration**.
+
 ## Features
 
 - **Design Token System** — Colors, typography, spacing, radius, shadows,
@@ -28,13 +36,16 @@ building consistent cross-platform apps.
 
 ## Getting Started
 
+**Compatibility:** Dart `^3.2.0`, Flutter `>=3.16.0`, package version **`0.0.3`** on pub.dev (see `pubspec.yaml`).
+The public [mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo) app uses the same constraints.
+
 ### Installation
 
 Add `mobintix_ui_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mobintix_ui_kit: ^0.0.2
+  mobintix_ui_kit: ^0.0.3
 ```
 
 Then run:
@@ -242,15 +253,20 @@ PCButton.primary(text: 'Save', onPressed: () {});
 | lg | 1024–1439 dp | `context.isDesktop` |
 | xl | >= 1440 dp | `context.isDesktop` |
 
-## Example App
+## Example app (public)
 
-The `example/` directory contains a full showcase app with **15 screens**
-demonstrating every widget in the kit:
+The runnable showcase is **[mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo)**
+(see its README for **run instructions**, **how to add the package to a new app**, and notes on **pub.dev screenshots**).
+
+1. Clone: [github.com/Mobintix-Package/mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo)
+2. From the app root:
 
 ```bash
-cd example
+flutter pub get
 flutter run
 ```
+
+The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.3`), not a path dependency.
 
 | Category | Screen |
 |---|---|
@@ -271,6 +287,10 @@ flutter run
 | Theme Tokens | Colors, spacing, sizing, radius, shadows, durations |
 
 ## Screenshots
+
+These files ship with the package for the pub.dev listing ([package page](https://pub.dev/packages/mobintix_ui_kit)).
+They are generated from the public **mobintix_ui_kit_demo** app on a **mobile** device or emulator (see that repo’s README, *For maintainers*).
+The same PNGs (same names) are also committed under **`screenshots/`** in [mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo) for a public reference without cloning this package repo.
 
 | Home | Buttons | Inputs | Cards |
 |:---:|:---:|:---:|:---:|
@@ -311,10 +331,11 @@ flutter analyze           # Static analysis
 ## Additional Information
 
 - **Changelog**: See [CHANGELOG.md](CHANGELOG.md) for version history.
-- **Issues**: File bugs or feature requests on the
-  [issue tracker](https://github.com/Mobintix-Technologies/ui_kit/issues).
-- **Contributing**: Pull requests are welcome. Please run `flutter analyze` and
-  `flutter test` before submitting.
+- **Issues (public)**: Questions and bug reports for package users:
+  [mobintix_ui_kit_demo issues](https://github.com/Mobintix-Package/mobintix_ui_kit_demo/issues).
+  Maintainers may also use the private source repo’s tracker internally.
+- **Contributing**: Maintainers run `flutter analyze` and `flutter test` before
+  publishing; public contributions can start from the demo repo or your usual channel.
 
 ## License
 
