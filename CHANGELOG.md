@@ -5,6 +5,12 @@ All notable changes to the `mobintix_ui_kit` module will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.4] - 2026-04-10
+
+### Added
+- **`NumericKeypad`** — Themed 0–9 grid with backspace and optional biometric action; responsive sizing and `KeypadStyle` / `KeypadButtonShape` for host customization.
+- **`PinDots`** — Visual PIN length indicator (circle, rounded rect, or underline) with error state and Semantics label support.
+
 ## [0.0.3] - 2026-04-05
 
 ### Documentation

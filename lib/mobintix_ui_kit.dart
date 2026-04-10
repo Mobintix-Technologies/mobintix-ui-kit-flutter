@@ -52,6 +52,8 @@
 /// ### Inputs
 /// - [AppTextField], [PasswordTextField] — Themed text fields.
 /// - [PinInput] — PIN / OTP entry.
+/// - [PinDots] — PIN length indicator (dots / boxes / underline).
+/// - [NumericKeypad] — Themed 0–9 keypad with backspace and optional biometric.
 /// - [SearchField] — Search with clear action.
 /// - [PhoneField] — International phone input.
 /// - [AppSwitch] — Themed toggle switch.
@@ -144,6 +146,8 @@ export 'src/buttons/text_button.dart';
 
 export 'src/inputs/app_text_field.dart';
 export 'src/inputs/pin_input.dart';
+export 'src/inputs/pin_dots.dart';
+export 'src/inputs/numeric_keypad.dart';
 export 'src/inputs/search_field.dart';
 export 'src/inputs/phone_field.dart';
 export 'src/inputs/app_switch.dart';
