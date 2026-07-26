@@ -74,6 +74,8 @@
 ///
 /// ### Layout
 /// - [VSpace], [HSpace], [SafeContent] — Spacing primitives.
+/// - [FormScreenLayout] — Scrollable centered form shell (auth / settings).
+/// - [PageHeader] — Icon + title + subtitle page header.
 /// - [AppAppBar] — Themed app bar.
 /// - [AppListTile] — Configurable list item.
 /// - [AppExpansionTile] — Collapsible accordion.
@@ -174,6 +176,8 @@ export 'src/cards/transaction_card.dart'; // ListDetailCard
 // ═══════════════════════════════════════════════════════════════════════════
 
 export 'src/layout/spacing.dart';
+export 'src/layout/form_screen_layout.dart';
+export 'src/layout/page_header.dart';
 export 'src/layout/app_app_bar.dart';
 export 'src/layout/app_list_tile.dart';
 export 'src/layout/app_expansion_tile.dart';

@@ -11,9 +11,9 @@ building consistent cross-platform apps.
 
 **Consume** this package [on pub.dev](https://pub.dev/packages/mobintix_ui_kit). The
 canonical source repo may be private; bugs and discussion for users are welcome via
-[**Issues** on the public demo repository](https://github.com/Mobintix-Package/mobintix_ui_kit_demo/issues).
+[**Issues** on the public demo repository](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo/issues).
 
-**Try the kit:** clone the public [mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo)
+**Try the kit:** clone the public [mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo)
 showcase app (15+ screens), run `flutter pub get` and `flutter run`. That README lists the **same
 Dart / Flutter / package versions** as this library and a copy-paste **minimal integration**.
 
@@ -36,8 +36,8 @@ Dart / Flutter / package versions** as this library and a copy-paste **minimal i
 
 ## Getting Started
 
-**Compatibility:** Dart `^3.2.0`, Flutter `>=3.16.0`, package version **`0.0.3`** on pub.dev (see `pubspec.yaml`).
-The public [mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo) app uses the same constraints.
+**Compatibility:** Dart `^3.2.0`, Flutter `>=3.16.0`, package version **`0.0.4`** on pub.dev (see `pubspec.yaml`).
+The public [mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo) app uses the same constraints.
 
 ### Installation
 
@@ -45,7 +45,7 @@ Add `mobintix_ui_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mobintix_ui_kit: ^0.0.3
+  mobintix_ui_kit: ^0.0.4
 ```
 
 Then run:
@@ -255,10 +255,10 @@ PCButton.primary(text: 'Save', onPressed: () {});
 
 ## Example app (public)
 
-The runnable showcase is **[mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo)**
+The runnable showcase is **[mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo)**
 (see its README for **run instructions**, **how to add the package to a new app**, and notes on **pub.dev screenshots**).
 
-1. Clone: [github.com/Mobintix-Package/mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo)
+1. Clone: [github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo)
 2. From the app root:
 
 ```bash
@@ -266,7 +266,7 @@ flutter pub get
 flutter run
 ```
 
-The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.3`), not a path dependency.
+The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.4`), not a path dependency.
 
 | Category | Screen |
 |---|---|
@@ -290,7 +290,7 @@ The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.3`), not a path depe
 
 These files ship with the package for the pub.dev listing ([package page](https://pub.dev/packages/mobintix_ui_kit)).
 They are generated from the public **mobintix_ui_kit_demo** app on a **mobile** device or emulator (see that repo’s README, *For maintainers*).
-The same PNGs (same names) are also committed under **`screenshots/`** in [mobintix_ui_kit_demo](https://github.com/Mobintix-Package/mobintix_ui_kit_demo) for a public reference without cloning this package repo.
+The same PNGs (same names) are also committed under **`screenshots/`** in [mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo) for a public reference without cloning this package repo.
 
 | Home | Buttons | Inputs | Cards |
 |:---:|:---:|:---:|:---:|
@@ -332,7 +332,7 @@ flutter analyze           # Static analysis
 
 - **Changelog**: See [CHANGELOG.md](CHANGELOG.md) for version history.
 - **Issues (public)**: Questions and bug reports for package users:
-  [mobintix_ui_kit_demo issues](https://github.com/Mobintix-Package/mobintix_ui_kit_demo/issues).
+  [mobintix_ui_kit_demo issues](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo/issues).
   Maintainers may also use the private source repo’s tracker internally.
 - **Contributing**: Maintainers run `flutter analyze` and `flutter test` before
   publishing; public contributions can start from the demo repo or your usual channel.
