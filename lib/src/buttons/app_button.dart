@@ -188,6 +188,9 @@ class AppButton extends StatelessWidget {
         break;
     }
 
+    final resolvedForeground =
+        onPressed == null || isLoading ? colors.textSecondary : foregroundColor;
+
     final buttonStyle = ButtonStyle(
       backgroundColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {
@@ -197,7 +200,7 @@ class AppButton extends StatelessWidget {
       }),
       foregroundColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {
-          return colors.textDisabled;
+          return colors.textSecondary;
         }
         return foregroundColor;
       }),
@@ -233,18 +236,21 @@ class AppButton extends StatelessWidget {
       final List<Widget> children = [];
 
       if (leadingIcon != null) {
-        children.add(Icon(leadingIcon, size: iconSize));
+        children.add(Icon(leadingIcon, size: iconSize, color: resolvedForeground));
         children.add(SizedBox(width: spacing.sm));
       }
 
       children.add(Text(
         text!,
-        style: textStyle.copyWith(fontWeight: FontWeight.w600),
+        style: textStyle.copyWith(
+          fontWeight: FontWeight.w600,
+          color: resolvedForeground,
+        ),
       ));
 
       if (trailingIcon != null) {
         children.add(SizedBox(width: spacing.sm));
-        children.add(Icon(trailingIcon, size: iconSize));
+        children.add(Icon(trailingIcon, size: iconSize, color: resolvedForeground));
       }
 
       content = Row(

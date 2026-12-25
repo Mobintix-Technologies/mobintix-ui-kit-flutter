@@ -88,7 +88,7 @@
 /// - [EmptyState], [ErrorState] — Placeholder states.
 /// - [showAppToast] — Toast notifications.
 /// - [AppProgressBar] — Linear progress (determinate / indeterminate).
-/// - [AppSnackBar] — Semantic snackbar variants.
+/// - [AppSnackBar] — Semantic snackbar variants (top-right overlay by default).
 /// - [AppBanner] — Inline alert banner.
 /// - [AppStepper] — Multi-step progress indicator.
 /// - [AppSkeleton], [AppSkeletonParagraph] — Skeleton loading placeholders.

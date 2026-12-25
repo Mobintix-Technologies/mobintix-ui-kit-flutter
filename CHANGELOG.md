@@ -5,6 +5,18 @@ All notable changes to the `mobintix_ui_kit` module will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.5] - 2026-12-25
+
+### Added
+- **`AppSnackBarPosition`** — `topRight` (default) and `bottom` placement for snackbars.
+- **`AppSnackBar.dismiss()`** — Dismisses the active top-right overlay snackbar.
+- **`AppSnackBar.show` options** — `position` and `maxWidth` for overlay snackbars.
+
+### Changed
+- **`AppSnackBar`** — Defaults to a content-fitted top-right overlay below the status bar and app bar. Long messages wrap up to `maxWidth` (420). Pass `position: AppSnackBarPosition.bottom` for the previous floating bottom snackbar.
+- **`AppButton`** — Disabled and loading labels/icons use `textSecondary` so they stay readable on the disabled background.
+- **`PasswordTextField`** — Empty `label` is treated as no label.
+
 ## [0.0.4] - 2026-04-10
 
 ### Added

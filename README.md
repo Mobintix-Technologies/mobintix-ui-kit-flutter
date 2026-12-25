@@ -36,7 +36,7 @@ Dart / Flutter / package versions** as this library and a copy-paste **minimal i
 
 ## Getting Started
 
-**Compatibility:** Dart `^3.2.0`, Flutter `>=3.16.0`, package version **`0.0.4`** on pub.dev (see `pubspec.yaml`).
+**Compatibility:** Dart `^3.2.0`, Flutter `>=3.16.0`, package version **`0.0.5`** on pub.dev (see `pubspec.yaml`).
 The public [mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo) app uses the same constraints.
 
 ### Installation
@@ -45,7 +45,7 @@ Add `mobintix_ui_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mobintix_ui_kit: ^0.0.4
+  mobintix_ui_kit: ^0.0.5
 ```
 
 Then run:
@@ -159,7 +159,11 @@ AppBanner(
   variant: BannerVariant.success,
 )
 
-AppSnackBar.success(context, message: 'Saved!');
+AppSnackBar.show(
+  context,
+  message: 'Saved!',
+  variant: AppSnackBarVariant.success,
+);
 ```
 
 ### Responsive Layout
@@ -266,7 +270,7 @@ flutter pub get
 flutter run
 ```
 
-The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.4`), not a path dependency.
+The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.5`), not a path dependency.
 
 | Category | Screen |
 |---|---|

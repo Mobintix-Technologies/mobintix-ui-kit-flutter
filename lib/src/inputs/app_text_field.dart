@@ -222,7 +222,7 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
 
     return AppTextField(
       controller: widget.controller,
-      label: widget.label,
+      label: widget.label.isEmpty ? null : widget.label,
       hint: widget.hint,
       errorText: widget.errorText,
       enabled: widget.enabled,
