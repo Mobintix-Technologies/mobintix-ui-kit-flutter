@@ -1,16 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
 
 /// Themed loading indicator.
-class LoadingIndicator extends StatelessWidget {
+///
+/// Named [AppLoadingIndicator] so it does not collide with Material 3
+/// Expressive's [LoadingIndicator] from `package:material_ui`.
+class AppLoadingIndicator extends StatelessWidget {
   final double? size;
   final Color? color;
   final double strokeWidth;
   final String? semanticLabel;
 
-  const LoadingIndicator({
+  const AppLoadingIndicator({
     super.key,
     this.size,
     this.color,
@@ -30,8 +33,11 @@ class LoadingIndicator extends StatelessWidget {
         width: indicatorSize,
         height: indicatorSize,
         child: Responsive.shouldReduceMotion(context)
-            ? Icon(Icons.hourglass_empty,
-                size: indicatorSize, color: indicatorColor)
+            ? Icon(
+                Icons.hourglass_empty,
+                size: indicatorSize,
+                color: indicatorColor,
+              )
             : CircularProgressIndicator(
                 strokeWidth: strokeWidth,
                 valueColor: AlwaysStoppedAnimation(indicatorColor),
@@ -45,10 +51,7 @@ class LoadingIndicator extends StatelessWidget {
 class LoadingOverlay extends StatelessWidget {
   final String? message;
 
-  const LoadingOverlay({
-    super.key,
-    this.message,
-  });
+  const LoadingOverlay({super.key, this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +73,7 @@ class LoadingOverlay extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const LoadingIndicator(size: 40),
+                const AppLoadingIndicator(size: 40),
                 if (message != null) ...[
                   SizedBox(height: spacing.md),
                   Text(

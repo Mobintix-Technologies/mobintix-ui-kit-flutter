@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -71,9 +71,7 @@ class AppTabBar extends StatelessWidget {
             color: colors.primary,
             width: theme.sizing.focusBorderWidth,
           ),
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(radius.xs),
-          ),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(radius.xs)),
         ),
         dividerColor: colors.divider,
         splashBorderRadius: BorderRadius.circular(radius.sm),

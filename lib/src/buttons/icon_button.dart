@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -41,11 +41,7 @@ class AppIconButton extends StatelessWidget {
         ),
       );
     } else {
-      child = Icon(
-        icon,
-        size: iconSize,
-        color: color ?? colors.textPrimary,
-      );
+      child = Icon(icon, size: iconSize, color: color ?? colors.textPrimary);
     }
 
     return Semantics(

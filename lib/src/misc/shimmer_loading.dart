@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../theme/responsive.dart';
@@ -11,11 +11,7 @@ class ShimmerLoading extends StatelessWidget {
   final Widget child;
   final bool isLoading;
 
-  const ShimmerLoading({
-    super.key,
-    required this.child,
-    this.isLoading = true,
-  });
+  const ShimmerLoading({super.key, required this.child, this.isLoading = true});
 
   @override
   Widget build(BuildContext context) {
@@ -41,12 +37,7 @@ class ShimmerBox extends StatelessWidget {
   final double? height;
   final double? borderRadius;
 
-  const ShimmerBox({
-    super.key,
-    this.width,
-    this.height,
-    this.borderRadius,
-  });
+  const ShimmerBox({super.key, this.width, this.height, this.borderRadius});
 
   @override
   Widget build(BuildContext context) {
@@ -68,11 +59,7 @@ class ShimmerText extends StatelessWidget {
   final int lines;
   final double? lastLineWidth;
 
-  const ShimmerText({
-    super.key,
-    this.lines = 3,
-    this.lastLineWidth = 0.7,
-  });
+  const ShimmerText({super.key, this.lines = 3, this.lastLineWidth = 0.7});
 
   @override
   Widget build(BuildContext context) {
@@ -84,13 +71,12 @@ class ShimmerText extends StatelessWidget {
         children: List.generate(lines, (index) {
           final isLast = index == lines - 1;
           return Padding(
-            padding: EdgeInsets.only(
-              bottom: isLast ? 0 : theme.spacing.sm,
-            ),
+            padding: EdgeInsets.only(bottom: isLast ? 0 : theme.spacing.sm),
             child: FractionallySizedBox(
               alignment: Alignment.centerLeft,
-              widthFactor:
-                  isLast && lastLineWidth != null ? lastLineWidth : 1.0,
+              widthFactor: isLast && lastLineWidth != null
+                  ? lastLineWidth
+                  : 1.0,
               child: ShimmerBox(height: theme.spacing.md),
             ),
           );
@@ -160,10 +146,7 @@ class ShimmerListItem extends StatelessWidget {
 class ShimmerCard extends StatelessWidget {
   final double? height;
 
-  const ShimmerCard({
-    super.key,
-    this.height,
-  });
+  const ShimmerCard({super.key, this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -187,9 +170,7 @@ class ShimmerCard extends StatelessWidget {
               child: ShimmerBox(height: theme.spacing.xl - theme.spacing.xs),
             ),
             SizedBox(height: theme.spacing.md),
-            const Expanded(
-              child: ShimmerText(lines: 2),
-            ),
+            const Expanded(child: ShimmerText(lines: 2)),
           ],
         ),
       ),

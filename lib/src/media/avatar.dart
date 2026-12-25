@@ -1,15 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/theme_scope.dart';
 
 /// Avatar sizes
-enum AvatarSize {
-  small,
-  medium,
-  large,
-  xlarge,
-}
+enum AvatarSize { small, medium, large, xlarge }
 
 /// User avatar component.
 class AppAvatar extends StatelessWidget {
@@ -111,7 +106,10 @@ class AppAvatar extends StatelessWidget {
   }
 
   Widget _buildInitials(
-      BuildContext context, double dimension, double fontSize) {
+    BuildContext context,
+    double dimension,
+    double fontSize,
+  ) {
     final theme = context.appTheme;
     final initials = _getInitials();
     final bgColor = backgroundColor ?? _getColorFromName(theme.colors);
@@ -119,10 +117,7 @@ class AppAvatar extends StatelessWidget {
     return Container(
       width: dimension,
       height: dimension,
-      decoration: BoxDecoration(
-        color: bgColor,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
       child: Center(
         child: Text(
           initials,
@@ -217,11 +212,7 @@ class StatusAvatar extends StatelessWidget {
       label: semanticLabel ?? name,
       child: Stack(
         children: [
-          AppAvatar(
-            imageUrl: imageUrl,
-            name: name,
-            size: size,
-          ),
+          AppAvatar(imageUrl: imageUrl, name: name, size: size),
           Positioned(
             right: offset,
             bottom: offset,
@@ -229,13 +220,11 @@ class StatusAvatar extends StatelessWidget {
               width: indicatorSize,
               height: indicatorSize,
               decoration: BoxDecoration(
-                color:
-                    isOnline ? theme.colors.success : theme.colors.textDisabled,
+                color: isOnline
+                    ? theme.colors.success
+                    : theme.colors.textDisabled,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: theme.colors.surface,
-                  width: 2,
-                ),
+                border: Border.all(color: theme.colors.surface, width: 2),
               ),
             ),
           ),

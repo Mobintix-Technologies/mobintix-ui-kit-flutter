@@ -1,14 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
 
-enum KeypadButtonShape {
-  roundedRect,
-  circle,
-  stadium,
-  square,
-}
+enum KeypadButtonShape { roundedRect, circle, stadium, square }
 
 class KeypadStyle {
   const KeypadStyle({
@@ -110,10 +105,7 @@ class NumericKeypad extends StatelessWidget {
       );
     }
 
-    Widget actionButton({
-      required VoidCallback? onTap,
-      required Widget child,
-    }) {
+    Widget actionButton({required VoidCallback? onTap, required Widget child}) {
       return Expanded(
         child: Padding(
           padding: EdgeInsets.all(spacing.xs),
@@ -128,11 +120,13 @@ class NumericKeypad extends StatelessWidget {
       );
     }
 
-    final resolvedBioIcon = biometricIcon ??
+    final resolvedBioIcon =
+        biometricIcon ??
         style.biometricIcon ??
         Icon(Icons.fingerprint, color: icColor, size: fontSize);
 
-    final resolvedBackIcon = backspaceIcon ??
+    final resolvedBackIcon =
+        backspaceIcon ??
         style.backspaceIcon ??
         Icon(Icons.backspace_outlined, color: icColor, size: fontSize * 0.9);
 
@@ -143,14 +137,12 @@ class NumericKeypad extends StatelessWidget {
       [
         actionButton(
           onTap: onBiometric,
-          child:
-              onBiometric != null ? resolvedBioIcon : const SizedBox.shrink(),
+          child: onBiometric != null
+              ? resolvedBioIcon
+              : const SizedBox.shrink(),
         ),
         digitButton('0'),
-        actionButton(
-          onTap: onBackspace,
-          child: resolvedBackIcon,
-        ),
+        actionButton(onTap: onBackspace, child: resolvedBackIcon),
       ],
     ];
 

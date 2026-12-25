@@ -1,25 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/theme_scope.dart';
 
 /// Badge variants
-enum BadgeVariant {
-  primary,
-  secondary,
-  success,
-  warning,
-  error,
-  info,
-  neutral,
-}
+enum BadgeVariant { primary, secondary, success, warning, error, info, neutral }
 
 /// Badge sizes
-enum BadgeSize {
-  small,
-  medium,
-  large,
-}
+enum BadgeSize { small, medium, large }
 
 /// Themed badge/tag component.
 class AppBadge extends StatelessWidget {
@@ -75,8 +63,9 @@ class AppBadge extends StatelessWidget {
         textColor = outlined ? colors.info : colors.onInfo;
         break;
       case BadgeVariant.neutral:
-        backgroundColor =
-            outlined ? Colors.transparent : colors.inputBackground;
+        backgroundColor = outlined
+            ? Colors.transparent
+            : colors.inputBackground;
         textColor = colors.textSecondary;
         break;
     }
@@ -205,10 +194,7 @@ class NotificationBadge extends StatelessWidget {
               decoration: BoxDecoration(
                 color: badgeColor,
                 borderRadius: BorderRadius.circular(theme.radius.full),
-                border: Border.all(
-                  color: theme.colors.surface,
-                  width: 2,
-                ),
+                border: Border.all(color: theme.colors.surface, width: 2),
               ),
               constraints: showDot
                   ? null

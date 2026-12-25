@@ -36,8 +36,9 @@ Dart / Flutter / package versions** as this library and a copy-paste **minimal i
 
 ## Getting Started
 
-**Compatibility:** Dart `^3.2.0`, Flutter `>=3.16.0`, package version **`0.0.5`** on pub.dev (see `pubspec.yaml`).
-The public [mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo) app uses the same constraints.
+**Compatibility:** Dart `^3.14.0`, Flutter `>=3.50.0`, package version **`0.1.0`** (see `pubspec.yaml`).
+This release uses the standalone [`material_ui`](https://pub.dev/packages/material_ui) package. Host apps must import `package:material_ui/material_ui.dart`. Apps that still use `package:flutter/material.dart` should stay on `0.0.5`.
+The public [mobintix_ui_kit_demo](https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter-demo) app should be updated to the same constraints when it adopts `0.1.0`.
 
 ### Installation
 
@@ -45,7 +46,8 @@ Add `mobintix_ui_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mobintix_ui_kit: ^0.0.5
+  material_ui: ^1.14.0
+  mobintix_ui_kit: ^0.1.0
 ```
 
 Then run:
@@ -59,6 +61,7 @@ flutter pub get
 Wrap your app with `AppThemeScope` and pass the theme data to `MaterialApp`:
 
 ```dart
+import 'package:material_ui/material_ui.dart';
 import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
 void main() {
@@ -241,7 +244,7 @@ PCButton.primary(text: 'Save', onPressed: () {});
 | **Cards** | `AppCard`, `InfoCard`, `ListDetailCard` | 3 |
 | **Layout** | `VSpace`, `HSpace`, `SafeContent`, `AppAppBar`, `AppListTile`, `AppExpansionTile`, `SectionHeader`, `ResponsiveGrid`, `GradientContainer` | 9 |
 | **Navigation** | `AppTabBar`, `AppBottomNavBar` | 2 |
-| **Feedback** | `LoadingIndicator`, `LoadingOverlay`, `EmptyState`, `ErrorState`, `showAppToast`, `AppProgressBar`, `AppSnackBar`, `AppBanner`, `AppStepper`, `AppSkeleton`, `AppSkeletonParagraph` | 11 |
+| **Feedback** | `AppLoadingIndicator`, `LoadingOverlay`, `EmptyState`, `ErrorState`, `showAppToast`, `AppProgressBar`, `AppSnackBar`, `AppBanner`, `AppStepper`, `AppSkeleton`, `AppSkeletonParagraph` | 11 |
 | **Dialogs** | `showAppDialog`, `AppDialog`, `showConfirmDialog`, `showAppBottomSheet` | 4 |
 | **Media** | `AppImage`, `AppAvatar`, `StatusAvatar` | 3 |
 | **Typography** | `AppText` (all Material 3 text styles) | 1 |
@@ -270,7 +273,7 @@ flutter pub get
 flutter run
 ```
 
-The demo consumes **`mobintix_ui_kit` from pub.dev** (`^0.0.5`), not a path dependency.
+The demo currently consumes **`mobintix_ui_kit` from pub.dev**. After `0.1.0` is published, point it at `^0.1.0` and migrate the demo to `package:material_ui`.
 
 | Category | Screen |
 |---|---|
@@ -319,6 +322,7 @@ This package intentionally keeps dependencies minimal:
 
 | Package | Purpose |
 |---|---|
+| `material_ui` | Standalone Material widgets and theming (Flutter 3.50+) |
 | `equatable` | Value equality for immutable token classes |
 | `shimmer` | Skeleton loading animations |
 

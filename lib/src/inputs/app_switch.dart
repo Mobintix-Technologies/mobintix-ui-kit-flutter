@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -47,11 +47,7 @@ class AppSwitch extends StatelessWidget {
     );
 
     if (label == null) {
-      return Semantics(
-        label: semanticLabel,
-        toggled: value,
-        child: toggle,
-      );
+      return Semantics(label: semanticLabel, toggled: value, child: toggle);
     }
 
     return Semantics(

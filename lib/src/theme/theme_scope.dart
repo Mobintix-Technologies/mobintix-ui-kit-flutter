@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_durations.dart';
@@ -25,11 +25,7 @@ import 'app_typography.dart';
 class AppThemeScope extends InheritedWidget {
   final AppTheme theme;
 
-  const AppThemeScope({
-    super.key,
-    required this.theme,
-    required super.child,
-  });
+  const AppThemeScope({super.key, required this.theme, required super.child});
 
   /// Get the current theme from context.
   ///
@@ -134,10 +130,7 @@ extension AppTextStyleContext on BuildContext {
 class ThemeBuilder extends StatelessWidget {
   final Widget Function(BuildContext context, AppTheme theme) builder;
 
-  const ThemeBuilder({
-    super.key,
-    required this.builder,
-  });
+  const ThemeBuilder({super.key, required this.builder});
 
   @override
   Widget build(BuildContext context) {

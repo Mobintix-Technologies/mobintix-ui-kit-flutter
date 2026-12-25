@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -37,6 +37,7 @@ class AppDropdown<T> extends StatelessWidget {
   final String? errorText;
   final String? semanticLabel;
   final bool isExpanded;
+  final bool enabled;
 
   const AppDropdown({
     super.key,
@@ -48,6 +49,7 @@ class AppDropdown<T> extends StatelessWidget {
     this.errorText,
     this.semanticLabel,
     this.isExpanded = true,
+    this.enabled = true,
   });
 
   @override
@@ -75,7 +77,8 @@ class AppDropdown<T> extends StatelessWidget {
           DropdownButtonFormField<T>(
             initialValue: value,
             isExpanded: isExpanded,
-            onChanged: onChanged,
+            enabled: enabled,
+            onChanged: enabled ? onChanged : null,
             hint: hint != null
                 ? Text(
                     hint!,

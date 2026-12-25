@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -26,8 +26,8 @@ class AppStatusIndicator extends StatelessWidget {
     this.showLabel = false,
     this.dotSize = 10,
     this.semanticLabel,
-  })  : customColor = null,
-        customLabel = null;
+  }) : customColor = null,
+       customLabel = null;
 
   const AppStatusIndicator.custom({
     super.key,
@@ -77,18 +77,12 @@ class AppStatusIndicator extends StatelessWidget {
       decoration: BoxDecoration(
         color: dotColor,
         shape: BoxShape.circle,
-        border: Border.all(
-          color: colors.surface,
-          width: 1.5,
-        ),
+        border: Border.all(color: colors.surface, width: 1.5),
       ),
     );
 
     if (!showLabel) {
-      return Semantics(
-        label: semanticLabel ?? label,
-        child: dot,
-      );
+      return Semantics(label: semanticLabel ?? label, child: dot);
     }
 
     return Semantics(

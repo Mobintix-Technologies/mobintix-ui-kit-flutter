@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
@@ -11,33 +11,19 @@ class VSpace extends StatelessWidget {
   /// Create vertical space with explicit height.
   const VSpace(this.height, {super.key}) : size = null;
 
-  const VSpace.xxs({super.key})
-      : height = null,
-        size = 'xxs';
+  const VSpace.xxs({super.key}) : height = null, size = 'xxs';
 
-  const VSpace.xs({super.key})
-      : height = null,
-        size = 'xs';
+  const VSpace.xs({super.key}) : height = null, size = 'xs';
 
-  const VSpace.sm({super.key})
-      : height = null,
-        size = 'sm';
+  const VSpace.sm({super.key}) : height = null, size = 'sm';
 
-  const VSpace.md({super.key})
-      : height = null,
-        size = 'md';
+  const VSpace.md({super.key}) : height = null, size = 'md';
 
-  const VSpace.lg({super.key})
-      : height = null,
-        size = 'lg';
+  const VSpace.lg({super.key}) : height = null, size = 'lg';
 
-  const VSpace.xl({super.key})
-      : height = null,
-        size = 'xl';
+  const VSpace.xl({super.key}) : height = null, size = 'xl';
 
-  const VSpace.xxl({super.key})
-      : height = null,
-        size = 'xxl';
+  const VSpace.xxl({super.key}) : height = null, size = 'xxl';
 
   @override
   Widget build(BuildContext context) {
@@ -60,33 +46,19 @@ class HSpace extends StatelessWidget {
   /// Create horizontal space with explicit width.
   const HSpace(this.width, {super.key}) : size = null;
 
-  const HSpace.xxs({super.key})
-      : width = null,
-        size = 'xxs';
+  const HSpace.xxs({super.key}) : width = null, size = 'xxs';
 
-  const HSpace.xs({super.key})
-      : width = null,
-        size = 'xs';
+  const HSpace.xs({super.key}) : width = null, size = 'xs';
 
-  const HSpace.sm({super.key})
-      : width = null,
-        size = 'sm';
+  const HSpace.sm({super.key}) : width = null, size = 'sm';
 
-  const HSpace.md({super.key})
-      : width = null,
-        size = 'md';
+  const HSpace.md({super.key}) : width = null, size = 'md';
 
-  const HSpace.lg({super.key})
-      : width = null,
-        size = 'lg';
+  const HSpace.lg({super.key}) : width = null, size = 'lg';
 
-  const HSpace.xl({super.key})
-      : width = null,
-        size = 'xl';
+  const HSpace.xl({super.key}) : width = null, size = 'xl';
 
-  const HSpace.xxl({super.key})
-      : width = null,
-        size = 'xxl';
+  const HSpace.xxl({super.key}) : width = null, size = 'xxl';
 
   @override
   Widget build(BuildContext context) {

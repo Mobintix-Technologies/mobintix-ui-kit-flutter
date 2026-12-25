@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 import '../typography/app_text.dart';
@@ -56,20 +56,13 @@ class PageHeader extends StatelessWidget {
           Center(child: leading!)
         else if (icon != null)
           Center(
-            child: Icon(
-              icon,
-              size: iconSize,
-              color: resolvedIconColor,
-            ),
+            child: Icon(icon, size: iconSize, color: resolvedIconColor),
           ),
         if (leading != null || icon != null) spacingAfterIcon,
         if (titleWidget != null)
           titleWidget!
         else if (title != null)
-          AppText.headlineSmall(
-            title!,
-            textAlign: textAlign,
-          ),
+          AppText.headlineSmall(title!, textAlign: textAlign),
         if (titleWidget != null || title != null) spacingAfterTitle,
         if (subtitleWidget != null)
           subtitleWidget!

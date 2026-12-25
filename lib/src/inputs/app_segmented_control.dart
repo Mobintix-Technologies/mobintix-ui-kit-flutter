@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -8,11 +8,7 @@ class AppSegment<T> {
   final String label;
   final IconData? icon;
 
-  const AppSegment({
-    required this.value,
-    required this.label,
-    this.icon,
-  });
+  const AppSegment({required this.value, required this.label, this.icon});
 }
 
 /// Themed segmented control / toggle button group.
@@ -62,8 +58,9 @@ class AppSegmentedControl<T> extends StatelessWidget {
             final selected = segment.value == value;
             return Expanded(
               child: GestureDetector(
-                onTap:
-                    onChanged != null ? () => onChanged!(segment.value) : null,
+                onTap: onChanged != null
+                    ? () => onChanged!(segment.value)
+                    : null,
                 child: AnimatedContainer(
                   duration: theme.durations.fast,
                   padding: EdgeInsets.symmetric(
@@ -83,8 +80,9 @@ class AppSegmentedControl<T> extends StatelessWidget {
                         Icon(
                           segment.icon,
                           size: theme.sizing.iconXs,
-                          color:
-                              selected ? colors.primary : colors.textSecondary,
+                          color: selected
+                              ? colors.primary
+                              : colors.textSecondary,
                         ),
                         SizedBox(width: spacing.xs),
                       ],
@@ -95,8 +93,9 @@ class AppSegmentedControl<T> extends StatelessWidget {
                             color: selected
                                 ? colors.primary
                                 : colors.textSecondary,
-                            fontWeight:
-                                selected ? FontWeight.w600 : FontWeight.w400,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.w400,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

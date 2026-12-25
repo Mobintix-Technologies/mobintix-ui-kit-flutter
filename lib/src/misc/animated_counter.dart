@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -50,7 +50,8 @@ class AnimatedCounter extends StatelessWidget {
 
         return Text(
           '${prefix ?? ''}$formatted${suffix ?? ''}',
-          style: style ??
+          style:
+              style ??
               theme.typography.titleLargeStyle.copyWith(
                 color: theme.colors.textPrimary,
                 fontWeight: FontWeight.w700,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -33,20 +33,15 @@ class AppSkeleton extends StatefulWidget {
     this.borderRadius,
   });
 
-  const AppSkeleton.circle({
-    super.key,
-    double size = 48,
-  })  : width = size,
-        height = size,
-        shape = AppSkeletonShape.circle,
-        borderRadius = null;
+  const AppSkeleton.circle({super.key, double size = 48})
+    : width = size,
+      height = size,
+      shape = AppSkeletonShape.circle,
+      borderRadius = null;
 
-  const AppSkeleton.rectangle({
-    super.key,
-    this.width,
-    this.height = 16,
-  })  : shape = AppSkeletonShape.rectangle,
-        borderRadius = null;
+  const AppSkeleton.rectangle({super.key, this.width, this.height = 16})
+    : shape = AppSkeletonShape.rectangle,
+      borderRadius = null;
 
   @override
   State<AppSkeleton> createState() => _AppSkeletonState();
@@ -64,9 +59,10 @@ class _AppSkeletonState extends State<AppSkeleton>
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     )..repeat(reverse: true);
-    _animation = Tween<double>(begin: 0.3, end: 0.7).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _animation = Tween<double>(
+      begin: 0.3,
+      end: 0.7,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override

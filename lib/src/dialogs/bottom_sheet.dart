@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
@@ -65,9 +65,7 @@ Future<T?> showAppBottomSheet<T>({
     isScrollControlled: isScrollControlled,
     backgroundColor: colors.surface,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(radius.xl),
-      ),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(radius.xl)),
     ),
     builder: (context) {
       return SafeArea(
@@ -121,8 +119,9 @@ class BottomSheetOption extends StatelessWidget {
     final theme = context.appTheme;
     final colors = theme.colors;
     final spacing = theme.spacing;
-    final color =
-        isDestructive ? colors.error : (iconColor ?? colors.textPrimary);
+    final color = isDestructive
+        ? colors.error
+        : (iconColor ?? colors.textPrimary);
 
     return Semantics(
       button: true,
@@ -137,10 +136,7 @@ class BottomSheetOption extends StatelessWidget {
           ),
         ),
         subtitle: subtitle != null
-            ? Text(
-                subtitle!,
-                style: TextStyle(color: colors.textSecondary),
-              )
+            ? Text(subtitle!, style: TextStyle(color: colors.textSecondary))
             : null,
         onTap: () {
           if (autoDismiss) Navigator.of(context).pop();

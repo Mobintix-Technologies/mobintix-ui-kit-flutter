@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -66,8 +66,9 @@ class AppPopupMenu<T> extends StatelessWidget {
         elevation: 4,
         position: PopupMenuPosition.under,
         itemBuilder: (_) => items.map((item) {
-          final textColor =
-              item.destructive ? colors.error : colors.textPrimary;
+          final textColor = item.destructive
+              ? colors.error
+              : colors.textPrimary;
           return PopupMenuItem<T>(
             value: item.value,
             child: Row(

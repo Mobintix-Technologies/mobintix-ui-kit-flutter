@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -124,22 +124,19 @@ class _StepDot extends StatelessWidget {
         Container(
           width: 32,
           height: 32,
-          decoration: BoxDecoration(
-            color: bgColor,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
           child: Center(
             child: isCompleted
                 ? Icon(Icons.check, size: 16, color: fgColor)
                 : icon != null
-                    ? Icon(icon, size: 16, color: fgColor)
-                    : Text(
-                        '$stepNumber',
-                        style: t.labelMediumStyle.copyWith(
-                          color: fgColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                ? Icon(icon, size: 16, color: fgColor)
+                : Text(
+                    '$stepNumber',
+                    style: t.labelMediumStyle.copyWith(
+                      color: fgColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
           ),
         ),
         SizedBox(height: s.xs),

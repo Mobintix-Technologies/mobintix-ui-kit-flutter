@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -31,7 +31,8 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
     final colors = theme.colors;
 
     return AppBar(
-      title: titleWidget ??
+      title:
+          titleWidget ??
           (title != null
               ? Text(
                   title!,

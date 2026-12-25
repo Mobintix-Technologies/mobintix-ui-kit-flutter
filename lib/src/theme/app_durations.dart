@@ -28,10 +28,10 @@ class AppDurations extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'fast': fast.inMilliseconds,
-        'normal': normal.inMilliseconds,
-        'slow': slow.inMilliseconds,
-      };
+    'fast': fast.inMilliseconds,
+    'normal': normal.inMilliseconds,
+    'slow': slow.inMilliseconds,
+  };
 
   Duration resolvedFast(bool reduceMotion) =>
       reduceMotion ? Duration.zero : fast;
@@ -42,11 +42,7 @@ class AppDurations extends Equatable {
   Duration resolvedSlow(bool reduceMotion) =>
       reduceMotion ? Duration.zero : slow;
 
-  AppDurations copyWith({
-    Duration? fast,
-    Duration? normal,
-    Duration? slow,
-  }) {
+  AppDurations copyWith({Duration? fast, Duration? normal, Duration? slow}) {
     return AppDurations(
       fast: fast ?? this.fast,
       normal: normal ?? this.normal,

@@ -2,7 +2,7 @@ name: mobintix_ui_kit
 description: >-
   A configurable, theme-driven Flutter UI kit with responsive breakpoints,
   design tokens, accessibility, and 50+ production-ready widgets.
-version: 0.0.5
+version: 0.1.0
 
 homepage: https://mobintix.com
 repository: https://github.com/Mobintix-Technologies/mobintix-ui-kit-flutter
@@ -16,14 +16,15 @@ topics:
   - responsive
 
 environment:
-  sdk: ^3.2.0
-  flutter: '>=3.16.0'
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  equatable: ^2.0.5
-  shimmer: ^3.0.0
+  equatable: ^3.0.0
+  material_ui: ^1.14.0
+  shimmer: ^4.0.0
 
 dev_dependencies:
   flutter_test:

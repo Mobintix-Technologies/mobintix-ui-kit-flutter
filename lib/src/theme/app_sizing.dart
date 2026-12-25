@@ -72,33 +72,35 @@ class AppSizing extends Equatable {
           (json['minTapTarget'] as num?)?.toDouble() ?? base.minTapTarget,
       dialogMaxWidth:
           (json['dialogMaxWidth'] as num?)?.toDouble() ?? base.dialogMaxWidth,
-      focusBorderWidth: (json['focusBorderWidth'] as num?)?.toDouble() ??
+      focusBorderWidth:
+          (json['focusBorderWidth'] as num?)?.toDouble() ??
           base.focusBorderWidth,
       dragHandleWidth:
           (json['dragHandleWidth'] as num?)?.toDouble() ?? base.dragHandleWidth,
-      dragHandleHeight: (json['dragHandleHeight'] as num?)?.toDouble() ??
+      dragHandleHeight:
+          (json['dragHandleHeight'] as num?)?.toDouble() ??
           base.dragHandleHeight,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'buttonHeightSm': buttonHeightSm,
-        'buttonHeightMd': buttonHeightMd,
-        'buttonHeightLg': buttonHeightLg,
-        'iconXs': iconXs,
-        'iconSm': iconSm,
-        'iconMd': iconMd,
-        'iconLg': iconLg,
-        'avatarSm': avatarSm,
-        'avatarMd': avatarMd,
-        'avatarLg': avatarLg,
-        'avatarXl': avatarXl,
-        'minTapTarget': minTapTarget,
-        'dialogMaxWidth': dialogMaxWidth,
-        'focusBorderWidth': focusBorderWidth,
-        'dragHandleWidth': dragHandleWidth,
-        'dragHandleHeight': dragHandleHeight,
-      };
+    'buttonHeightSm': buttonHeightSm,
+    'buttonHeightMd': buttonHeightMd,
+    'buttonHeightLg': buttonHeightLg,
+    'iconXs': iconXs,
+    'iconSm': iconSm,
+    'iconMd': iconMd,
+    'iconLg': iconLg,
+    'avatarSm': avatarSm,
+    'avatarMd': avatarMd,
+    'avatarLg': avatarLg,
+    'avatarXl': avatarXl,
+    'minTapTarget': minTapTarget,
+    'dialogMaxWidth': dialogMaxWidth,
+    'focusBorderWidth': focusBorderWidth,
+    'dragHandleWidth': dragHandleWidth,
+    'dragHandleHeight': dragHandleHeight,
+  };
 
   AppSizing copyWith({
     double? buttonHeightSm,
@@ -140,21 +142,21 @@ class AppSizing extends Equatable {
 
   @override
   List<Object?> get props => [
-        buttonHeightSm,
-        buttonHeightMd,
-        buttonHeightLg,
-        iconXs,
-        iconSm,
-        iconMd,
-        iconLg,
-        avatarSm,
-        avatarMd,
-        avatarLg,
-        avatarXl,
-        minTapTarget,
-        dialogMaxWidth,
-        focusBorderWidth,
-        dragHandleWidth,
-        dragHandleHeight,
-      ];
+    buttonHeightSm,
+    buttonHeightMd,
+    buttonHeightLg,
+    iconXs,
+    iconSm,
+    iconMd,
+    iconLg,
+    avatarSm,
+    avatarMd,
+    avatarLg,
+    avatarXl,
+    minTapTarget,
+    dialogMaxWidth,
+    focusBorderWidth,
+    dragHandleWidth,
+    dragHandleHeight,
+  ];
 }

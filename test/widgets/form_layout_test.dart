@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
@@ -21,14 +21,11 @@ void main() {
     expect(find.text('Enter your credentials'), findsOneWidget);
   });
 
-  testWidgets('FormScreenLayout centers child within safe area',
-      (tester) async {
+  testWidgets('FormScreenLayout centers child within safe area', (
+    tester,
+  ) async {
     await tester.pumpWidget(
-      wrapWithTheme(
-        const FormScreenLayout(
-          child: Text('Form content'),
-        ),
-      ),
+      wrapWithTheme(const FormScreenLayout(child: Text('Form content'))),
     );
 
     expect(find.byType(SafeArea), findsOneWidget);

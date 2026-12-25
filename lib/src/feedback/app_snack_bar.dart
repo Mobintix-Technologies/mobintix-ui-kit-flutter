@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -129,8 +129,10 @@ class AppSnackBar {
     final view = View.of(context);
     final statusBar = view.viewPadding.top / view.devicePixelRatio;
     final topOffset = statusBar + kToolbarHeight + verticalMargin;
-    final availableWidth =
-        math.max(0.0, mediaQuery.size.width - (horizontalMargin * 2));
+    final availableWidth = math.max(
+      0.0,
+      mediaQuery.size.width - (horizontalMargin * 2),
+    );
     final effectiveMaxWidth = math.min(maxWidth, availableWidth);
 
     dismiss();

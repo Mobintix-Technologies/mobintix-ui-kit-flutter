@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -94,7 +94,8 @@ class AppCountdownTimerState extends State<AppCountdownTimer> {
       label: widget.semanticLabel ?? 'Time remaining: ${_format(_remaining)}',
       child: Text(
         _format(_remaining),
-        style: widget.style ??
+        style:
+            widget.style ??
             theme.typography.titleLargeStyle.copyWith(
               color: isUrgent ? colors.error : colors.textPrimary,
               fontWeight: FontWeight.w600,

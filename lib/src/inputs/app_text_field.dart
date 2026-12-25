@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/theme_scope.dart';
@@ -89,19 +89,19 @@ class AppTextField extends StatelessWidget {
     this.onTap,
     this.focusNode,
     this.autovalidateMode,
-  })  : obscureText = false,
-        maxLines = 1,
-        maxLength = null,
-        keyboardType = TextInputType.emailAddress,
-        textInputAction = TextInputAction.next,
-        textCapitalization = TextCapitalization.none,
-        inputFormatters = null,
-        prefixIcon = const Icon(Icons.email_outlined),
-        suffixIcon = null,
-        prefix = null,
-        suffix = null,
-        contentPadding = null,
-        filled = true;
+  }) : obscureText = false,
+       maxLines = 1,
+       maxLength = null,
+       keyboardType = TextInputType.emailAddress,
+       textInputAction = TextInputAction.next,
+       textCapitalization = TextCapitalization.none,
+       inputFormatters = null,
+       prefixIcon = const Icon(Icons.email_outlined),
+       suffixIcon = null,
+       prefix = null,
+       suffix = null,
+       contentPadding = null,
+       filled = true;
 
   @override
   Widget build(BuildContext context) {
@@ -151,11 +151,9 @@ class AppTextField extends StatelessWidget {
         suffixIcon: suffixIcon,
         prefix: prefix,
         suffix: suffix,
-        contentPadding: contentPadding ??
-            EdgeInsets.symmetric(
-              horizontal: spacing.md,
-              vertical: spacing.md,
-            ),
+        contentPadding:
+            contentPadding ??
+            EdgeInsets.symmetric(horizontal: spacing.md, vertical: spacing.md),
         border: border(colors.border),
         enabledBorder: border(colors.border),
         focusedBorder: border(colors.primary, sizing.focusBorderWidth),

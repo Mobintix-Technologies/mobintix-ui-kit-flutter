@@ -1,15 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
 
 /// Toast type for different visual styles.
-enum ToastType {
-  info,
-  success,
-  warning,
-  error,
-}
+enum ToastType { info, success, warning, error }
 
 /// Show a themed toast message.
 void showAppToast(
@@ -51,8 +46,9 @@ void showAppToast(
       break;
   }
 
-  final snackBarWidth =
-      Responsive.isMobile(context) ? null : sizing.dialogMaxWidth;
+  final snackBarWidth = Responsive.isMobile(context)
+      ? null
+      : sizing.dialogMaxWidth;
 
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(

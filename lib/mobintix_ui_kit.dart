@@ -11,6 +11,7 @@
 /// 2. Wrap your app with [AppThemeScope]:
 ///
 /// ```dart
+/// import 'package:material_ui/material_ui.dart';
 /// import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 ///
 /// void main() {
@@ -84,7 +85,7 @@
 /// - [GradientContainer] — Gradient background wrapper.
 ///
 /// ### Feedback
-/// - [LoadingIndicator], [LoadingOverlay] — Loading states.
+/// - [AppLoadingIndicator], [LoadingOverlay] — Loading states.
 /// - [EmptyState], [ErrorState] — Placeholder states.
 /// - [showAppToast] — Toast notifications.
 /// - [AppProgressBar] — Linear progress (determinate / indeterminate).

@@ -1,13 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
 
-enum PinDotShape {
-  circle,
-  roundedRect,
-  underline,
-}
+enum PinDotShape { circle, roundedRect, underline }
 
 class PinDots extends StatelessWidget {
   final int length;
@@ -67,8 +63,12 @@ class PinDots extends StatelessWidget {
       case PinDotShape.circle:
         return _circleDot(context, filled: filled, accent: accent);
       case PinDotShape.roundedRect:
-        return _rectBox(context,
-            filled: filled, accent: accent, radius: radius);
+        return _rectBox(
+          context,
+          filled: filled,
+          accent: accent,
+          radius: radius,
+        );
       case PinDotShape.underline:
         return _underlineCell(context, filled: filled, accent: accent);
     }

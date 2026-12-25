@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/theme_scope.dart';
@@ -53,10 +53,7 @@ class _AppClipboardCopyState extends State<AppClipboardCopy> {
     if (widget.child != null) {
       return Semantics(
         label: widget.semanticLabel ?? 'Copy ${widget.label ?? widget.text}',
-        child: GestureDetector(
-          onTap: _copy,
-          child: widget.child,
-        ),
+        child: GestureDetector(onTap: _copy, child: widget.child),
       );
     }
 

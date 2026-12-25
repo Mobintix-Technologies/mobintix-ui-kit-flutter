@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -42,110 +42,123 @@ class AppText extends StatelessWidget {
     this.overflow,
   });
 
-  const AppText.displayLarge(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.displayLarge;
-  const AppText.displaySmall(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.displaySmall;
-  const AppText.headlineLarge(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.headlineLarge;
-  const AppText.headlineMedium(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.headlineMedium;
-  const AppText.headlineSmall(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.headlineSmall;
-  const AppText.titleLarge(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.titleLarge;
-  const AppText.titleMedium(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.titleMedium;
-  const AppText.bodyLarge(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.bodyLarge;
-  const AppText.bodyMedium(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.bodyMedium;
-  const AppText.bodySmall(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.bodySmall;
-  const AppText.labelLarge(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.labelLarge;
-  const AppText.labelSmall(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.labelSmall;
-  const AppText.titleSmall(this.text,
-      {super.key,
-      this.color,
-      this.fontWeight,
-      this.textAlign,
-      this.maxLines,
-      this.overflow})
-      : style = AppTextStyle.titleSmall;
+  const AppText.displayLarge(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.displayLarge;
+  const AppText.displaySmall(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.displaySmall;
+  const AppText.headlineLarge(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.headlineLarge;
+  const AppText.headlineMedium(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.headlineMedium;
+  const AppText.headlineSmall(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.headlineSmall;
+  const AppText.titleLarge(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.titleLarge;
+  const AppText.titleMedium(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.titleMedium;
+  const AppText.bodyLarge(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.bodyLarge;
+  const AppText.bodyMedium(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.bodyMedium;
+  const AppText.bodySmall(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.bodySmall;
+  const AppText.labelLarge(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.labelLarge;
+  const AppText.labelSmall(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.labelSmall;
+  const AppText.titleSmall(
+    this.text, {
+    super.key,
+    this.color,
+    this.fontWeight,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  }) : style = AppTextStyle.titleSmall;
 
   @override
   Widget build(BuildContext context) {

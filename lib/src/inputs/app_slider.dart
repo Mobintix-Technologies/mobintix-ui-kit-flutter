@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -86,10 +86,8 @@ class AppSlider extends StatelessWidget {
               thumbColor: colors.primary,
               overlayColor: colors.primary.withValues(alpha: 0.12),
               valueIndicatorColor: colors.primary,
-              valueIndicatorTextStyle:
-                  theme.typography.labelSmallStyle.copyWith(
-                color: colors.onPrimary,
-              ),
+              valueIndicatorTextStyle: theme.typography.labelSmallStyle
+                  .copyWith(color: colors.onPrimary),
             ),
             child: Slider(
               value: value,

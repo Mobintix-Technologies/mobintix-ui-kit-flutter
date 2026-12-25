@@ -53,15 +53,15 @@ class AppSpacing extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'xxs': xxs,
-        'xs': xs,
-        'sm': sm,
-        'md': md,
-        'lg': lg,
-        'xl': xl,
-        'xxl': xxl,
-        'xxxl': xxxl,
-      };
+    'xxs': xxs,
+    'xs': xs,
+    'sm': sm,
+    'md': md,
+    'lg': lg,
+    'xl': xl,
+    'xxl': xxl,
+    'xxxl': xxxl,
+  };
 
   /// Get spacing value by name
   double byName(String name) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
@@ -81,10 +81,7 @@ class EmptyState extends StatelessWidget {
                 ],
                 if (actionLabel != null && onAction != null) ...[
                   SizedBox(height: spacing.lg),
-                  AppButton.primary(
-                    text: actionLabel!,
-                    onPressed: onAction,
-                  ),
+                  AppButton.primary(text: actionLabel!, onPressed: onAction),
                 ],
               ],
             ),

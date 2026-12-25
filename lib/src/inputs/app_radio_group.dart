@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -77,10 +77,7 @@ class AppRadioGroup<T> extends StatelessWidget {
                       ? CrossAxisAlignment.start
                       : CrossAxisAlignment.center,
                   children: [
-                    Radio<T>(
-                      value: option.value,
-                      enabled: enabled,
-                    ),
+                    Radio<T>(value: option.value, enabled: enabled),
                     SizedBox(width: spacing.sm),
                     Expanded(
                       child: Column(

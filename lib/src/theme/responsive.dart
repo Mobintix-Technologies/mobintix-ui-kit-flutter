@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Five-tier breakpoint system.
 enum ScreenSize { xs, sm, md, lg, xl }
@@ -85,8 +85,12 @@ class Responsive {
   // ── Accessibility helpers ────────────────────────────────────────────
 
   /// Whether the platform requests reduced motion.
+  ///
+  /// Honors both Android "Remove animations" ([MediaQueryData.disableAnimations])
+  /// and iOS "Reduce Motion" ([MediaQueryData.reduceMotion]).
   static bool shouldReduceMotion(BuildContext context) {
-    return MediaQuery.of(context).disableAnimations;
+    final mediaQuery = MediaQuery.of(context);
+    return mediaQuery.disableAnimations || mediaQuery.reduceMotion;
   }
 
   /// Current [TextScaler] from [MediaQuery].

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/responsive.dart';
@@ -108,68 +108,70 @@ class _PinInputState extends State<PinInput> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LayoutBuilder(builder: (context, constraints) {
-            final totalMargin = spacing.xs * 2 * widget.length;
-            final maxCellWidth =
-                (constraints.maxWidth - totalMargin) / widget.length;
-            final cellWidth = preferredCellWidth.clamp(0.0, maxCellWidth);
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final totalMargin = spacing.xs * 2 * widget.length;
+              final maxCellWidth =
+                  (constraints.maxWidth - totalMargin) / widget.length;
+              final cellWidth = preferredCellWidth.clamp(0.0, maxCellWidth);
 
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(widget.length, (index) {
-                return Semantics(
-                  label: 'Digit ${index + 1} of ${widget.length}',
-                  child: Container(
-                    width: cellWidth,
-                    height: cellHeight,
-                    margin: EdgeInsets.symmetric(horizontal: spacing.xs),
-                    child: TextField(
-                      controller: _controllers[index],
-                      focusNode: _focusNodes[index],
-                      autofocus: widget.autofocus && index == 0,
-                      textAlign: TextAlign.center,
-                      keyboardType: widget.keyboardType,
-                      maxLength: 1,
-                      obscureText: widget.obscureText,
-                      style: TextStyle(
-                        fontSize: theme.typography.headlineSmall,
-                        fontWeight: FontWeight.w600,
-                        color: colors.textPrimary,
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(widget.length, (index) {
+                  return Semantics(
+                    label: 'Digit ${index + 1} of ${widget.length}',
+                    child: Container(
+                      width: cellWidth,
+                      height: cellHeight,
+                      margin: EdgeInsets.symmetric(horizontal: spacing.xs),
+                      child: TextField(
+                        controller: _controllers[index],
+                        focusNode: _focusNodes[index],
+                        autofocus: widget.autofocus && index == 0,
+                        textAlign: TextAlign.center,
+                        keyboardType: widget.keyboardType,
+                        maxLength: 1,
+                        obscureText: widget.obscureText,
+                        style: TextStyle(
+                          fontSize: theme.typography.headlineSmall,
+                          fontWeight: FontWeight.w600,
+                          color: colors.textPrimary,
+                        ),
+                        decoration: InputDecoration(
+                          counterText: '',
+                          filled: true,
+                          fillColor: colors.inputBackground,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(radius.md),
+                            borderSide: BorderSide(
+                              color: hasError ? colors.error : colors.border,
+                            ),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(radius.md),
+                            borderSide: BorderSide(
+                              color: hasError ? colors.error : colors.border,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(radius.md),
+                            borderSide: BorderSide(
+                              color: hasError ? colors.error : colors.primary,
+                              width: sizing.focusBorderWidth,
+                            ),
+                          ),
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        onChanged: (value) => _onChanged(index, value),
                       ),
-                      decoration: InputDecoration(
-                        counterText: '',
-                        filled: true,
-                        fillColor: colors.inputBackground,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(radius.md),
-                          borderSide: BorderSide(
-                            color: hasError ? colors.error : colors.border,
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(radius.md),
-                          borderSide: BorderSide(
-                            color: hasError ? colors.error : colors.border,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(radius.md),
-                          borderSide: BorderSide(
-                            color: hasError ? colors.error : colors.primary,
-                            width: sizing.focusBorderWidth,
-                          ),
-                        ),
-                      ),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
-                      onChanged: (value) => _onChanged(index, value),
                     ),
-                  ),
-                );
-              }),
-            );
-          }),
+                  );
+                }),
+              );
+            },
+          ),
           if (widget.errorText != null)
             Padding(
               padding: EdgeInsets.only(top: spacing.sm),

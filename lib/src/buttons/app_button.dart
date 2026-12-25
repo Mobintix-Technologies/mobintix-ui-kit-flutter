@@ -1,23 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/responsive.dart';
 import '../theme/theme_scope.dart';
 
 /// Button variants
-enum AppButtonVariant {
-  primary,
-  secondary,
-  outline,
-  ghost,
-  danger,
-}
+enum AppButtonVariant { primary, secondary, outline, ghost, danger }
 
 /// Button sizes
-enum AppButtonSize {
-  small,
-  medium,
-  large,
-}
+enum AppButtonSize { small, medium, large }
 
 /// Main button component for the application.
 ///
@@ -63,8 +53,8 @@ class AppButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.semanticLabel,
-  })  : variant = AppButtonVariant.primary,
-        assert(text != null || child != null, 'Provide either text or child');
+  }) : variant = AppButtonVariant.primary,
+       assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.secondary({
     super.key,
@@ -77,8 +67,8 @@ class AppButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.semanticLabel,
-  })  : variant = AppButtonVariant.secondary,
-        assert(text != null || child != null, 'Provide either text or child');
+  }) : variant = AppButtonVariant.secondary,
+       assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.outline({
     super.key,
@@ -91,8 +81,8 @@ class AppButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.semanticLabel,
-  })  : variant = AppButtonVariant.outline,
-        assert(text != null || child != null, 'Provide either text or child');
+  }) : variant = AppButtonVariant.outline,
+       assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.ghost({
     super.key,
@@ -105,8 +95,8 @@ class AppButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.semanticLabel,
-  })  : variant = AppButtonVariant.ghost,
-        assert(text != null || child != null, 'Provide either text or child');
+  }) : variant = AppButtonVariant.ghost,
+       assert(text != null || child != null, 'Provide either text or child');
 
   const AppButton.danger({
     super.key,
@@ -119,8 +109,8 @@ class AppButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.semanticLabel,
-  })  : variant = AppButtonVariant.danger,
-        assert(text != null || child != null, 'Provide either text or child');
+  }) : variant = AppButtonVariant.danger,
+       assert(text != null || child != null, 'Provide either text or child');
 
   @override
   Widget build(BuildContext context) {
@@ -188,8 +178,9 @@ class AppButton extends StatelessWidget {
         break;
     }
 
-    final resolvedForeground =
-        onPressed == null || isLoading ? colors.textSecondary : foregroundColor;
+    final resolvedForeground = onPressed == null || isLoading
+        ? colors.textSecondary
+        : foregroundColor;
 
     final buttonStyle = ButtonStyle(
       backgroundColor: WidgetStateProperty.resolveWith((states) {
@@ -236,23 +227,27 @@ class AppButton extends StatelessWidget {
       final List<Widget> children = [];
 
       if (leadingIcon != null) {
-        children
-            .add(Icon(leadingIcon, size: iconSize, color: resolvedForeground));
+        children.add(
+          Icon(leadingIcon, size: iconSize, color: resolvedForeground),
+        );
         children.add(SizedBox(width: spacing.sm));
       }
 
-      children.add(Text(
-        text!,
-        style: textStyle.copyWith(
-          fontWeight: FontWeight.w600,
-          color: resolvedForeground,
+      children.add(
+        Text(
+          text!,
+          style: textStyle.copyWith(
+            fontWeight: FontWeight.w600,
+            color: resolvedForeground,
+          ),
         ),
-      ));
+      );
 
       if (trailingIcon != null) {
         children.add(SizedBox(width: spacing.sm));
-        children
-            .add(Icon(trailingIcon, size: iconSize, color: resolvedForeground));
+        children.add(
+          Icon(trailingIcon, size: iconSize, color: resolvedForeground),
+        );
       }
 
       content = Row(
@@ -273,10 +268,7 @@ class AppButton extends StatelessWidget {
         constraints: BoxConstraints(
           maxWidth: Responsive.maxContentWidth(context),
         ),
-        child: SizedBox(
-          width: double.infinity,
-          child: button,
-        ),
+        child: SizedBox(width: double.infinity, child: button),
       );
     }
 

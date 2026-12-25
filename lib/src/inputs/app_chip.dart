@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -56,18 +56,13 @@ class AppChip extends StatelessWidget {
             : null,
         onDeleted: onDeleted,
         deleteIcon: onDeleted != null
-            ? Icon(
-                Icons.close,
-                size: theme.sizing.iconXs,
-              )
+            ? Icon(Icons.close, size: theme.sizing.iconXs)
             : null,
         deleteIconColor: selected ? colors.onPrimary : colors.textSecondary,
         selectedColor: colors.primary,
         backgroundColor: colors.inputBackground,
         checkmarkColor: colors.onPrimary,
-        side: BorderSide(
-          color: selected ? colors.primary : colors.border,
-        ),
+        side: BorderSide(color: selected ? colors.primary : colors.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius.full),
         ),

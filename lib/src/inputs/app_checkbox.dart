@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -65,11 +65,13 @@ class AppCheckbox extends StatelessWidget {
         onTap: onChanged != null
             ? () {
                 if (tristate) {
-                  onChanged!(value == null
-                      ? true
-                      : value == true
-                          ? false
-                          : null);
+                  onChanged!(
+                    value == null
+                        ? true
+                        : value == true
+                        ? false
+                        : null,
+                  );
                 } else {
                   onChanged!(!(value ?? false));
                 }

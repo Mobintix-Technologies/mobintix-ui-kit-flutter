@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -102,10 +102,7 @@ class _SearchFieldState extends State<SearchField> {
             color: colors.textDisabled,
             fontFamily: theme.typography.fontFamily,
           ),
-          prefixIcon: Icon(
-            Icons.search,
-            color: colors.textSecondary,
-          ),
+          prefixIcon: Icon(Icons.search, color: colors.textSecondary),
           suffixIcon: _effectiveController.text.isNotEmpty
               ? Semantics(
                   label: 'Clear search',

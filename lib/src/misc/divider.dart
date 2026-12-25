@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 
@@ -66,11 +66,7 @@ class DividerWithText extends StatelessWidget {
   final String text;
   final Color? color;
 
-  const DividerWithText({
-    super.key,
-    required this.text,
-    this.color,
-  });
+  const DividerWithText({super.key, required this.text, this.color});
 
   @override
   Widget build(BuildContext context) {

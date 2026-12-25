@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_scope.dart';
 import '../buttons/app_button.dart';
@@ -40,7 +40,8 @@ Future<T?> showAppDialog<T>({
               color: colors.textPrimary,
             ),
           ),
-          content: content ??
+          content:
+              content ??
               (message != null
                   ? Text(
                       message,
@@ -110,7 +111,8 @@ class AppDialog extends StatelessWidget {
           color: colors.textPrimary,
         ),
       ),
-      content: content ??
+      content:
+          content ??
           (message != null
               ? Text(
                   message!,

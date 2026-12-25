@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/theme_scope.dart';
@@ -81,18 +81,11 @@ class AppImage extends StatelessWidget {
     );
 
     if (borderRadius != null) {
-      image = ClipRRect(
-        borderRadius: borderRadius!,
-        child: image,
-      );
+      image = ClipRRect(borderRadius: borderRadius!, child: image);
     }
 
     if (semanticLabel != null) {
-      return Semantics(
-        image: true,
-        label: semanticLabel,
-        child: image,
-      );
+      return Semantics(image: true, label: semanticLabel, child: image);
     }
 
     return image;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobintix_ui_kit/mobintix_ui_kit.dart';
 
@@ -38,6 +38,15 @@ void main() {
       expect(themeData.useMaterial3, isTrue);
     });
 
+    test('toThemeData maps Material 3 color roles from tokens', () {
+      final theme = AppTheme.light();
+      final scheme = theme.toThemeData().colorScheme;
+      expect(scheme.primary, theme.colors.primary);
+      expect(scheme.outline, theme.colors.border);
+      expect(scheme.surfaceContainer, theme.colors.cardBackground);
+      expect(scheme.onSurfaceVariant, theme.colors.textSecondary);
+    });
+
     test('copyWith preserves unchanged fields', () {
       final original = AppTheme.light();
       final copy = original.copyWith(isDark: true);
@@ -55,7 +64,9 @@ void main() {
   group('AppColors', () {
     test('light and dark produce different primary colors', () {
       expect(
-          AppColors.light().primary, isNot(equals(AppColors.dark().primary)));
+        AppColors.light().primary,
+        isNot(equals(AppColors.dark().primary)),
+      );
     });
 
     test('fromJson parses hex color', () {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/responsive.dart';
@@ -23,11 +23,17 @@ class CountryCodes {
   static const us = CountryCode(code: 'US', dialCode: '+1', flag: '🇺🇸');
   static const uk = CountryCode(code: 'GB', dialCode: '+44', flag: '🇬🇧');
   static const india = CountryCode(code: 'IN', dialCode: '+91', flag: '🇮🇳');
-  static const nigeria =
-      CountryCode(code: 'NG', dialCode: '+234', flag: '🇳🇬');
+  static const nigeria = CountryCode(
+    code: 'NG',
+    dialCode: '+234',
+    flag: '🇳🇬',
+  );
   static const kenya = CountryCode(code: 'KE', dialCode: '+254', flag: '🇰🇪');
-  static const southAfrica =
-      CountryCode(code: 'ZA', dialCode: '+27', flag: '🇿🇦');
+  static const southAfrica = CountryCode(
+    code: 'ZA',
+    dialCode: '+27',
+    flag: '🇿🇦',
+  );
   static const ghana = CountryCode(code: 'GH', dialCode: '+233', flag: '🇬🇭');
 
   static const all = [us, uk, india, nigeria, kenya, southAfrica, ghana];
@@ -83,10 +89,7 @@ class _PhoneFieldState extends State<PhoneField> {
   }
 
   void _notifyChange() {
-    widget.onChanged?.call(
-      widget.controller?.text ?? '',
-      _selectedCountry,
-    );
+    widget.onChanged?.call(widget.controller?.text ?? '', _selectedCountry);
   }
 
   void _showCountryPicker() {
@@ -107,10 +110,7 @@ class _PhoneFieldState extends State<PhoneField> {
             selected: isSelected,
             label: '${country.code} ${country.dialCode}',
             child: ListTile(
-              leading: Text(
-                country.flag,
-                style: const TextStyle(fontSize: 24),
-              ),
+              leading: Text(country.flag, style: const TextStyle(fontSize: 24)),
               title: Text(
                 country.code,
                 style: TextStyle(
@@ -122,8 +122,9 @@ class _PhoneFieldState extends State<PhoneField> {
                 country.dialCode,
                 style: TextStyle(color: colors.textSecondary),
               ),
-              trailing:
-                  isSelected ? Icon(Icons.check, color: colors.primary) : null,
+              trailing: isSelected
+                  ? Icon(Icons.check, color: colors.primary)
+                  : null,
               onTap: () {
                 _onCountrySelected(country);
                 Navigator.pop(context);
@@ -244,10 +245,7 @@ class _PhoneFieldState extends State<PhoneField> {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  Icon(
-                    Icons.arrow_drop_down,
-                    color: colors.textSecondary,
-                  ),
+                  Icon(Icons.arrow_drop_down, color: colors.textSecondary),
                   Container(
                     width: 1,
                     height: 24,

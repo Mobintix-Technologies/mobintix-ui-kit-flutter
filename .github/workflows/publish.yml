@@ -20,6 +20,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.3
           cache: true
 
       - name: Install dependencies
@@ -29,7 +30,7 @@ jobs:
         run: dart format --set-exit-if-changed lib/ test/
 
       - name: Analyze
-        run: flutter analyze --no-fatal-infos
+        run: flutter analyze --fatal-infos
 
       - name: Run tests
         run: flutter test

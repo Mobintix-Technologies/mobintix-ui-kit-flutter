@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:equatable/equatable.dart';
 
 import 'app_colors.dart';
@@ -113,12 +113,38 @@ class AppTheme extends Equatable {
         brightness: isDark ? Brightness.dark : Brightness.light,
         primary: colors.primary,
         onPrimary: colors.onPrimary,
+        primaryContainer: colors.primaryLight,
+        onPrimaryContainer: colors.primaryDark,
         secondary: colors.secondary,
         onSecondary: colors.onSecondary,
+        secondaryContainer: colors.secondaryLight,
+        onSecondaryContainer: colors.secondaryDark,
+        tertiary: colors.info,
+        onTertiary: colors.onInfo,
+        tertiaryContainer: colors.info.withValues(alpha: isDark ? 0.24 : 0.12),
+        onTertiaryContainer: colors.textPrimary,
         error: colors.error,
         onError: colors.onError,
+        errorContainer: colors.error.withValues(alpha: isDark ? 0.24 : 0.12),
+        onErrorContainer: colors.textPrimary,
         surface: colors.surface,
         onSurface: colors.onSurface,
+        surfaceDim: isDark ? colors.background : colors.inputBackground,
+        surfaceBright: colors.surface,
+        surfaceContainerLowest: colors.background,
+        surfaceContainerLow: colors.cardBackground,
+        surfaceContainer: colors.cardBackground,
+        surfaceContainerHigh: colors.inputBackground,
+        surfaceContainerHighest: colors.inputBackground,
+        onSurfaceVariant: colors.textSecondary,
+        outline: colors.border,
+        outlineVariant: colors.divider,
+        shadow: colors.shadow,
+        scrim: colors.overlay,
+        inverseSurface: colors.textPrimary,
+        onInverseSurface: colors.textInverse,
+        inversePrimary: colors.primaryLight,
+        surfaceTint: colors.primary,
       ),
       scaffoldBackgroundColor: colors.background,
       fontFamily: typography.fontFamily,
@@ -158,7 +184,7 @@ class AppTheme extends Equatable {
           ),
         ),
       ),
-      inputDecorationTheme: InputDecorationTheme(
+      inputDecorationTheme: InputDecorationThemeData(
         filled: true,
         fillColor: colors.inputBackground,
         border: OutlineInputBorder(
@@ -193,7 +219,7 @@ class AppTheme extends Equatable {
           side: BorderSide(color: colors.border.withValues(alpha: 0.5)),
         ),
       ),
-      appBarTheme: AppBarTheme(
+      appBarTheme: AppBarThemeData(
         backgroundColor: colors.surface,
         foregroundColor: colors.textPrimary,
         elevation: 0,
@@ -213,14 +239,14 @@ class AppTheme extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'isDark': isDark,
-        'colors': colors.toJson(),
-        'typography': typography.toJson(),
-        'spacing': spacing.toJson(),
-        'radius': radius.toJson(),
-        'durations': durations.toJson(),
-        'sizing': sizing.toJson(),
-      };
+    'isDark': isDark,
+    'colors': colors.toJson(),
+    'typography': typography.toJson(),
+    'spacing': spacing.toJson(),
+    'radius': radius.toJson(),
+    'durations': durations.toJson(),
+    'sizing': sizing.toJson(),
+  };
 
   /// Copy with new values
   AppTheme copyWith({
@@ -246,8 +272,16 @@ class AppTheme extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [colors, typography, spacing, radius, shadows, durations, sizing, isDark];
+  List<Object?> get props => [
+    colors,
+    typography,
+    spacing,
+    radius,
+    shadows,
+    durations,
+    sizing,
+    isDark,
+  ];
 }
 
 /// Border radius values
@@ -295,14 +329,14 @@ class AppRadius extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'xs': xs,
-        'sm': sm,
-        'md': md,
-        'lg': lg,
-        'xl': xl,
-        'xxl': xxl,
-        'full': full,
-      };
+    'xs': xs,
+    'sm': sm,
+    'md': md,
+    'lg': lg,
+    'xl': xl,
+    'xxl': xxl,
+    'full': full,
+  };
 
   AppRadius copyWith({
     double? xs,
@@ -394,8 +428,9 @@ class AppShadows extends Equatable {
 
   factory AppShadows.fromJson(Map<String, dynamic> json) {
     final isDark = json['isDark'] as bool? ?? false;
-    final base =
-        isDark ? AppShadows.darkShadows() : AppShadows.defaultShadows();
+    final base = isDark
+        ? AppShadows.darkShadows()
+        : AppShadows.defaultShadows();
     return AppShadows(
       sm: _parseShadow(json['sm']) ?? base.sm,
       md: _parseShadow(json['md']) ?? base.md,

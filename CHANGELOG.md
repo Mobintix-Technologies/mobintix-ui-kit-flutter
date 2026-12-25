@@ -5,6 +5,25 @@ All notable changes to the `mobintix_ui_kit` module will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0] - 2026-12-26
+
+### Changed
+- **Flutter 3.50 / Dart 3.14** — Minimum SDK is now Dart `^3.14.0` and Flutter `>=3.50.0`.
+- **`material_ui`** — Widgets now import `package:material_ui/material_ui.dart`. Host apps must use `material_ui` (Flutter 3.50 default) so `Theme`, `Material`, and localizations resolve.
+- **`shimmer`** — Upgraded to `^4.0.0`, which depends on `material_ui`.
+- **`equatable`** — Upgraded to `^3.0.0`.
+- **`AppTheme.toThemeData()`** — Maps a full Material 3 `ColorScheme` from design tokens and uses `InputDecorationThemeData` / `AppBarThemeData`.
+- **`Responsive.shouldReduceMotion`** — Honors both `disableAnimations` and iOS `reduceMotion`.
+- **`LoadingIndicator` → `AppLoadingIndicator`** — Avoids a name clash with Material 3 Expressive `LoadingIndicator` in `package:material_ui` 1.14.
+
+### Added
+- **`AppDropdown.enabled`** — Disables the field through `DropdownButtonFormField.enabled`.
+
+### Migration
+- Upgrade the host app to Flutter 3.50+ and import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`.
+- Replace `LoadingIndicator` with `AppLoadingIndicator`.
+- Apps still on `package:flutter/material.dart` should stay on `mobintix_ui_kit` `0.0.5`.
+
 ## [0.0.5] - 2026-12-25
 
 ### Added
