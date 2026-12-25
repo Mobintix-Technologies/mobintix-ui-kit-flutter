@@ -236,7 +236,8 @@ class AppButton extends StatelessWidget {
       final List<Widget> children = [];
 
       if (leadingIcon != null) {
-        children.add(Icon(leadingIcon, size: iconSize, color: resolvedForeground));
+        children
+            .add(Icon(leadingIcon, size: iconSize, color: resolvedForeground));
         children.add(SizedBox(width: spacing.sm));
       }
 
@@ -250,7 +251,8 @@ class AppButton extends StatelessWidget {
 
       if (trailingIcon != null) {
         children.add(SizedBox(width: spacing.sm));
-        children.add(Icon(trailingIcon, size: iconSize, color: resolvedForeground));
+        children
+            .add(Icon(trailingIcon, size: iconSize, color: resolvedForeground));
       }
 
       content = Row(

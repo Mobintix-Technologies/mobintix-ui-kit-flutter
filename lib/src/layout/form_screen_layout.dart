@@ -42,8 +42,8 @@ class FormScreenLayout extends StatelessWidget {
       md: spacing.xl,
     );
 
-    final resolvedPadding = padding ??
-        EdgeInsets.symmetric(horizontal: horizontalPadding);
+    final resolvedPadding =
+        padding ?? EdgeInsets.symmetric(horizontal: horizontalPadding);
 
     final constrainedChild = ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxWidth),

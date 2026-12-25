@@ -21,7 +21,8 @@ void main() {
     expect(find.text('Enter your credentials'), findsOneWidget);
   });
 
-  testWidgets('FormScreenLayout centers child within safe area', (tester) async {
+  testWidgets('FormScreenLayout centers child within safe area',
+      (tester) async {
     await tester.pumpWidget(
       wrapWithTheme(
         const FormScreenLayout(

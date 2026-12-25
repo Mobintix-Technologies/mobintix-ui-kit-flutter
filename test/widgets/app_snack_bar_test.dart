@@ -163,7 +163,8 @@ void main() {
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
 
-      final rect = tester.getRect(find.byKey(const ValueKey('app_snack_bar_surface')));
+      final rect =
+          tester.getRect(find.byKey(const ValueKey('app_snack_bar_surface')));
       final screenSize = tester.getSize(find.byType(MaterialApp));
       // Widget tests have no platform status bar; still sit below the app bar.
       expect(rect.top, greaterThanOrEqualTo(kToolbarHeight));
